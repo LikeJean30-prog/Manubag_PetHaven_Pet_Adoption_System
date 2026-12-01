@@ -62,6 +62,9 @@ public class Pet {
     @OneToMany(mappedBy = "pet", cascade = CascadeType.ALL, orphanRemoval = true)
     @OrderBy("primaryPhoto DESC, photoId ASC")
     private List<PetPhoto> photos = new ArrayList<>();
+    @OneToMany(mappedBy = "pet", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OrderBy("dateAdministered DESC, recordId DESC")
+    private List<HealthRecord> healthRecords = new ArrayList<>();
 
     @PrePersist
     void onCreate() {
@@ -89,6 +92,7 @@ public class Pet {
     public Instant getCreatedAt() { return createdAt; }
     public Instant getUpdatedAt() { return updatedAt; }
     public List<PetPhoto> getPhotos() { return photos; }
+    public List<HealthRecord> getHealthRecords() { return healthRecords; }
 
     public void setShelter(Shelter shelter) { this.shelter = shelter; }
     public void setName(String name) { this.name = name; }

@@ -55,3 +55,18 @@ export const APP_STATUS = [
   { value: 'REJECTED', label: 'Rejected' },
   { value: 'WITHDRAWN', label: 'Withdrawn' },
 ]
+
+
+export const RECORD_TYPE = [
+  { value: 'VACCINATION', label: 'Vaccination' },
+  { value: 'TREATMENT', label: 'Treatment' },
+  { value: 'OTHER', label: 'Other' },
+]
+
+export function formatDate(isoDate) {
+  if (!isoDate) return '—'
+  const [y, m, d] = isoDate.split('-').map(Number)
+  return new Date(y, m - 1, d).toLocaleDateString('en-US', {
+    month: 'short', day: '2-digit', year: 'numeric',
+  })
+}

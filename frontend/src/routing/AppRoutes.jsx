@@ -14,6 +14,7 @@ import ChangePassword from '../pages/account/ChangePassword'
 import ForgotPassword from '../pages/auth/ForgotPassword'
 import ResetPassword from '../pages/auth/ResetPassword'
 import PetPhotos from '../pages/shelter/PetPhotos'
+import PetHealth from '../pages/shelter/PetHealth'
 import MyPets from '../pages/shelter/MyPets'
 import PetForm from '../pages/shelter/PetForm'
 import PetCatalog from '../pages/catalog/PetCatalog'
@@ -53,6 +54,7 @@ export default function AppRoutes() {
         <Route path="/shelter/pets/new" element={<PetForm />} />
         <Route path="/shelter/pets/:petId/edit" element={<PetForm />} />
         <Route path="/shelter/pets/:petId/photos" element={<PetPhotos />} />
+        <Route path="/shelter/pets/:petId/health" element={<PetHealth />} />
         <Route path="/shelter/applications" element={<ShelterApplications />} />
         <Route path="/shelter/applications/:applicationId" element={<ApplicationReview />} />
         </Route>

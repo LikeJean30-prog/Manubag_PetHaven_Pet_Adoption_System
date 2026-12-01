@@ -1,17 +1,23 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { getMyPets } from '../../api/petApi'
+import { archivePet, getMyPets, restorePet } from '../../api/petApi'
 import { getMyShelter } from '../../api/shelterApi'
 import { readApiError } from '../../utils/errors'
 import { formatDateTime } from '../../utils/dates'
 import { SPECIES, PET_STATUS, labelOf, formatAge } from '../../utils/petLabels'
 import '../../styles/Pets.css'
+import '../../styles/Applications.css'
+
+const TABS = [{ value: '', label: 'All' }, ...PET_STATUS]
 
 export default function MyPets() {
   const location = useLocation()
   const [pets, setPets] = useState(null)
   const [shelter, setShelter] = useState(null)
   const [message, setMessage] = useState('')
+  const [notice, setNotice] = useState('')
+  const [tab, setTab] = useState('')
+  const [busyId, setBusyId] = useState(null)
 
   useEffect(() => {
     getMyShelter().then(setShelter).catch((err) => setMessage(readApiError(err).message))
@@ -20,7 +26,28 @@ export default function MyPets() {
 
   const verified = shelter?.verificationStatus === 'VERIFIED'
   const saved = location.state?.saved
-  const missingPhotos = pets ? pets.filter((p) => p.photos.length === 0).length : 0
+  const missingPhotos = pets ? pets.filter((p) => p.photos.length === 0 && p.status === 'AVAILABLE').length : 0
+  const shown = pets ? pets.filter((p) => !tab || p.status === tab) : []
+
+  async function changeStatus(pet, action) {
+    const question = action === 'archive'
+      ? `Archive ${pet.name}? It will be hidden from the public catalog. Its data and applications are kept.`
+      : `Restore ${pet.name}? It will be shown in the public catalog again.`
+    if (!window.confirm(question)) return
+
+    setBusyId(pet.petId)
+    setMessage('')
+    setNotice('')
+    try {
+      const updated = action === 'archive' ? await archivePet(pet.petId) : await restorePet(pet.petId)
+      setPets(pets.map((p) => (p.petId === updated.petId ? updated : p)))
+      setNotice(action === 'archive' ? `${pet.name} was archived.` : `${pet.name} was restored.`)
+    } catch (err) {
+      setMessage(err.response?.data?.message || 'Could not change the listing status.')
+    } finally {
+      setBusyId(null)
+    }
+  }
 
   return (
     <div className="page-wide">
@@ -37,6 +64,7 @@ export default function MyPets() {
           {saved === 'created' ? 'Pet listing created.' : 'Pet listing updated.'}
         </div>
       )}
+      {notice && <div className="alert alert-success" role="status">{notice}</div>}
 
       {shelter && !verified && (
         <div className="alert alert-info" role="status">
@@ -64,53 +92,84 @@ export default function MyPets() {
       )}
 
       {pets && pets.length > 0 && (
-        <div className="table-wrap">
-          <table className="pet-table">
-            <thead>
-              <tr>
-                <th>Photo</th>
-                <th>Name</th>
-                <th>Species</th>
-                <th>Breed</th>
-                <th>Age</th>
-                <th>Status</th>
-                <th>Created</th>
-                <th aria-label="Actions"></th>
-              </tr>
-            </thead>
-            <tbody>
-              {pets.map((pet) => (
-                <tr key={pet.petId}>
-                  <td>
-                    {pet.primaryPhotoUrl ? (
-                      <img className="pet-thumb" src={pet.primaryPhotoUrl} alt={pet.name} />
-                    ) : (
-                      <span className="pet-thumb pet-thumb-empty">No photo</span>
-                    )}
-                  </td>
-                  <td className="pet-name">{pet.name}</td>
-                  <td>{labelOf(SPECIES, pet.species)}</td>
-                  <td>{pet.breed}</td>
-                  <td>{formatAge(pet.ageMonths)}</td>
-                  <td>
-                    <span className={`pet-status pet-status-${pet.status.toLowerCase()}`}>
-                      {labelOf(PET_STATUS, pet.status)}
-                    </span>
-                  </td>
-                  <td>{formatDateTime(pet.createdAt)}</td>
-                  <td className="row-actions">
-                    <Link to={`/shelter/pets/${pet.petId}/photos`} className="btn btn-secondary btn-small">
-                      Photos ({pet.photos.length})
-                    </Link>
-                    <Link to={`/shelter/pets/${pet.petId}/edit`} className="btn btn-secondary btn-small">
-                      Edit
-                    </Link>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <>
+          <div className="tabs" role="tablist" aria-label="Filter by status">
+            {TABS.map((t) => (
+              <button key={t.value || 'all'} type="button" role="tab"
+                className={`tab${tab === t.value ? ' is-active' : ''}`}
+                aria-selected={tab === t.value} onClick={() => setTab(t.value)}>
+                {t.label} ({t.value ? pets.filter((p) => p.status === t.value).length : pets.length})
+              </button>
+            ))}
+          </div>
+
+          {shown.length === 0 ? (
+            <div className="empty-state"><p>No pets with this status.</p></div>
+          ) : (
+            <div className="table-wrap">
+              <table className="pet-table">
+                <thead>
+                  <tr>
+                    <th>Photo</th>
+                    <th>Name</th>
+                    <th>Species</th>
+                    <th>Breed</th>
+                    <th>Age</th>
+                    <th>Status</th>
+                    <th>Created</th>
+                    <th aria-label="Actions"></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {shown.map((pet) => (
+                    <tr key={pet.petId}>
+                      <td>
+                        {pet.primaryPhotoUrl ? (
+                          <img className="pet-thumb" src={pet.primaryPhotoUrl} alt={pet.name} />
+                        ) : (
+                          <span className="pet-thumb pet-thumb-empty">No photo</span>
+                        )}
+                      </td>
+                      <td className="pet-name">{pet.name}</td>
+                      <td>{labelOf(SPECIES, pet.species)}</td>
+                      <td>{pet.breed}</td>
+                      <td>{formatAge(pet.ageMonths)}</td>
+                      <td>
+                        <span className={`pet-status pet-status-${pet.status.toLowerCase()}`}>
+                          {labelOf(PET_STATUS, pet.status)}
+                        </span>
+                      </td>
+                      <td>{formatDateTime(pet.createdAt)}</td>
+                      <td className="row-actions">
+                        <Link to={`/shelter/pets/${pet.petId}/photos`} className="btn btn-secondary btn-small">
+                          Photos ({pet.photos.length})
+                        </Link>
+                        <Link to={`/shelter/pets/${pet.petId}/health`} className="btn btn-secondary btn-small">
+                          Health ({pet.healthRecords.length})
+                        </Link>
+                        <Link to={`/shelter/pets/${pet.petId}/edit`} className="btn btn-secondary btn-small">
+                          Edit
+                        </Link>
+                        {pet.status === 'AVAILABLE' && (
+                          <button type="button" className="btn btn-secondary btn-small"
+                            onClick={() => changeStatus(pet, 'archive')} disabled={busyId === pet.petId}>
+                            Archive
+                          </button>
+                        )}
+                        {pet.status === 'ARCHIVED' && (
+                          <button type="button" className="btn btn-secondary btn-small"
+                            onClick={() => changeStatus(pet, 'restore')} disabled={busyId === pet.petId}>
+                            Restore
+                          </button>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </>
       )}
     </div>
   )
