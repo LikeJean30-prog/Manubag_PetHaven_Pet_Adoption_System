@@ -18,6 +18,10 @@ import MyPets from '../pages/shelter/MyPets'
 import PetForm from '../pages/shelter/PetForm'
 import PetCatalog from '../pages/catalog/PetCatalog'
 import PetDetail from '../pages/catalog/PetDetail'
+import ApplyForm from '../pages/adopter/ApplyForm'
+import MyApplications from '../pages/adopter/MyApplications'
+import ShelterApplications from '../pages/shelter/ShelterApplications'
+import ApplicationReview from '../pages/shelter/ApplicationReview'
 
 export default function AppRoutes() {
   return (
@@ -39,6 +43,8 @@ export default function AppRoutes() {
 
         <Route element={<ProtectedRoute roles={['ADOPTER']} />}>
           <Route path="/adopter" element={<AdopterDashboard />} />
+          <Route path="/adopter/applications" element={<MyApplications />} />
+          <Route path="/pets/:petId/apply" element={<ApplyForm />} />
         </Route>
 
         <Route element={<ProtectedRoute roles={['SHELTER']} />}>
@@ -47,6 +53,8 @@ export default function AppRoutes() {
         <Route path="/shelter/pets/new" element={<PetForm />} />
         <Route path="/shelter/pets/:petId/edit" element={<PetForm />} />
         <Route path="/shelter/pets/:petId/photos" element={<PetPhotos />} />
+        <Route path="/shelter/applications" element={<ShelterApplications />} />
+        <Route path="/shelter/applications/:applicationId" element={<ApplicationReview />} />
         </Route>
 
         <Route element={<ProtectedRoute roles={['ADMIN']} />}>
@@ -56,6 +64,7 @@ export default function AppRoutes() {
 
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
+
     </Routes>
   )
 }
