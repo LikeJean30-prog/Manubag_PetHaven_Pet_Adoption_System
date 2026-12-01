@@ -16,6 +16,8 @@ import ResetPassword from '../pages/auth/ResetPassword'
 import PetPhotos from '../pages/shelter/PetPhotos'
 import MyPets from '../pages/shelter/MyPets'
 import PetForm from '../pages/shelter/PetForm'
+import PetCatalog from '../pages/catalog/PetCatalog'
+import PetDetail from '../pages/catalog/PetDetail'
 
 export default function AppRoutes() {
   return (
@@ -26,6 +28,8 @@ export default function AppRoutes() {
         <Route path="/register" element={<Register />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/reset-password" element={<ResetPassword />} />
+        <Route path="/pets" element={<PetCatalog />} />
+        <Route path="/pets/:petId" element={<PetDetail />} />
 
         <Route element={<ProtectedRoute />}>
           <Route path="/account" element={<MyAccount />} />

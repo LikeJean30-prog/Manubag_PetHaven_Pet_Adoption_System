@@ -10,6 +10,7 @@ import org.springframework.web.ErrorResponse;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.LinkedHashMap;
@@ -55,6 +56,12 @@ public class GlobalExceptionHandler {
                 "message", "Some values are in the wrong format. Please check your choices and try again."));
     }
 
+        @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ResponseEntity<Map<String, Object>> handleTypeMismatch(MethodArgumentTypeMismatchException ex) {
+        return ResponseEntity.badRequest()
+                .body(Map.of("message", "Invalid value for " + ex.getName() + "."));
+    }
+
     @ExceptionHandler(BusinessRuleException.class)
     public ResponseEntity<Map<String, Object>> handleBusinessRule(BusinessRuleException ex) {
         return ResponseEntity.badRequest().body(Map.of(
@@ -82,7 +89,7 @@ public class GlobalExceptionHandler {
 
         @ExceptionHandler(MaxUploadSizeExceededException.class)
     public ResponseEntity<Map<String, Object>> handleTooLarge(MaxUploadSizeExceededException ex) {
-        return ResponseEntity.status(HttpStatus.PAYLOAD_TOO_LARGE).body(Map.of(
+        return ResponseEntity.status(HttpStatus.CONTENT_TOO_LARGE).body(Map.of(
                 "message", "Each photo must be 5 MB or smaller.",
                 "errors", Map.of("files", "Each photo must be 5 MB or smaller.")));
     }
