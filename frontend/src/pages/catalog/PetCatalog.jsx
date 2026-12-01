@@ -43,12 +43,14 @@ useEffect(() => {
     if (range && range.min !== undefined) query.minAge = range.min
     if (range && range.max !== undefined) query.maxAge = range.max
 
+    let ignore = false
     setLoading(true)
     setError('')
     getCatalog(query)
-    .then(setData)
-    .catch((err) => setError(err.response?.data?.message || 'Could not load pets. Please try again.'))
-    .finally(() => setLoading(false))
+    .then((result) => { if (!ignore) setData(result) })
+    .catch((err) => { if (!ignore) setError(err.response?.data?.message || 'Could not load pets. Please try again.') })
+    .finally(() => { if (!ignore) setLoading(false) })
+    return () => { ignore = true }
 }, [params])
 
 function handleChange(e) {

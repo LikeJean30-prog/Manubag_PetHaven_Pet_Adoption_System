@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { getPetDetail } from '../../api/catalogApi'
+import { getRole, isLoggedIn } from '../../utils/auth'
 import { SPECIES, SEX, SIZE, VACCINATION, labelOf, formatAge } from '../../utils/petLabels'
 import '../../styles/Catalog.css'
 
@@ -9,6 +10,8 @@ const { petId } = useParams()
 const [detail, setDetail] = useState(null)
 const [error, setError] = useState('')
 const [active, setActive] = useState(0)
+const loggedIn = isLoggedIn()
+const role = getRole()
 
 useEffect(() => {
     setDetail(null)
@@ -66,6 +69,15 @@ return (
             <dt>Size</dt><dd>{labelOf(SIZE, pet.size)}</dd>
             <dt>Vaccination</dt><dd>{labelOf(VACCINATION, pet.vaccinationStatus)}</dd>
         </dl>
+                {role === 'ADOPTER' && (
+            <Link to={`/pets/${pet.petId}/apply`} className="btn btn-full">Apply to adopt {pet.name}</Link>
+        )}
+        {!loggedIn && (
+            <div className="apply-login">
+            <Link to="/login" className="btn btn-full">Log in to apply</Link>
+            <p className="hint">New here? <Link to="/register">Create an adopter account</Link></p>
+            </div>
+        )}
 
         {pet.description && (
             <>

@@ -41,3 +41,17 @@ export function formatAge(months) {
   if (rest > 0 || years === 0) parts.push(`${rest} mo${rest !== 1 ? 's' : ''}`)
   return parts.join(' ')
 }
+
+export const HOUSING = [
+  { value: 'HOUSE', label: 'House' },
+  { value: 'APARTMENT_OR_CONDO', label: 'Apartment or condo' },
+  { value: 'OTHER', label: 'Other' },
+]
+
+export const APP_STATUS = [
+  { value: 'SUBMITTED', label: 'Submitted' },
+  { value: 'UNDER_REVIEW', label: 'Under review' },
+  { value: 'APPROVED', label: 'Approved' },
+  { value: 'REJECTED', label: 'Rejected' },
+  { value: 'WITHDRAWN', label: 'Withdrawn' },
+]

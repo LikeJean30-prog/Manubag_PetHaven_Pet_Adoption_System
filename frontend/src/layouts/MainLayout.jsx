@@ -10,13 +10,14 @@ const MENU = {
   ADOPTER: [
     { to: '/adopter', label: 'Home' },
     { to: '/pets', label: 'Find a pet', end: false },
+    { to: '/adopter/applications', label: 'My applications', end: false },
     { label: 'Favorites', soon: true },
     { to: '/account', label: 'Profile' },
   ],
   SHELTER: [
     { to: '/shelter', label: 'Home' },
     { to: '/shelter/pets', label: 'My pets', end: false },
-    { label: 'Applications', soon: true },
+    { to: '/shelter/applications', label: 'Applications', end: false },
     { to: '/account', label: 'Profile' },
   ],
   ADMIN: [
