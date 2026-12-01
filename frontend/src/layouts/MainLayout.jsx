@@ -9,7 +9,7 @@ import '../styles/MainLayout.css'
 const MENU = {
   ADOPTER: [
     { to: '/adopter', label: 'Home' },
-    { label: 'Find a pet', soon: true },
+    { to: '/pets', label: 'Find a pet', end: false },
     { label: 'Favorites', soon: true },
     { to: '/account', label: 'Profile' },
   ],
@@ -92,6 +92,7 @@ export default function MainLayout() {
         <header className="navbar">
           <Brand to="/" />
           <nav className="nav-links" aria-label="Main">
+            <Link to="/pets">Find a pet</Link>
             <Link to="/login">Log in</Link>
             <Link to="/register" className="btn">Register</Link>
           </nav>
