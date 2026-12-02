@@ -38,3 +38,23 @@ export async function setPrimaryPhoto(petId, photoId) {
   const res = await client.patch(`/pets/${petId}/photos/${photoId}/primary`)
   return res.data
 }
+
+export async function addHealthRecord(petId, data) {
+  const res = await client.post(`/pets/${petId}/health-records`, data)
+  return res.data
+}
+
+export async function deleteHealthRecord(petId, recordId) {
+  const res = await client.delete(`/pets/${petId}/health-records/${recordId}`)
+  return res.data
+}
+
+export async function archivePet(petId) {
+  const res = await client.patch(`/pets/${petId}/archive`)
+  return res.data
+}
+
+export async function restorePet(petId) {
+  const res = await client.patch(`/pets/${petId}/restore`)
+  return res.data
+}

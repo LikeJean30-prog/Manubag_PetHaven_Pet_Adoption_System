@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { getPetDetail } from '../../api/catalogApi'
 import { getRole, isLoggedIn } from '../../utils/auth'
-import { SPECIES, SEX, SIZE, VACCINATION, labelOf, formatAge } from '../../utils/petLabels'
+import { SPECIES, SEX, SIZE, VACCINATION, RECORD_TYPE, labelOf, formatAge, formatDate } from '../../utils/petLabels'
 import '../../styles/Catalog.css'
 
 export default function PetDetail() {
@@ -83,6 +83,26 @@ return (
             <>
             <h2>About {pet.name}</h2>
             <p className="pet-description">{pet.description}</p>
+                      <h2 className="detail-subtitle">Health and vaccination records</h2>
+          {pet.healthRecords.length === 0 ? (
+            <p className="hint">No health records yet.</p>
+          ) : (
+            <ul className="health-list">
+              {pet.healthRecords.map((r) => (
+                <li key={r.recordId}>
+                  <div className="health-head">
+                    <span className="record-type">{labelOf(RECORD_TYPE, r.recordType)}</span>
+                    <strong>{r.title}</strong>
+                  </div>
+                  <p className="health-meta">
+                    Given {formatDate(r.dateAdministered)}
+                    {r.nextDueDate && ` · Next due ${formatDate(r.nextDueDate)}`}
+                  </p>
+                  {r.notes && <p className="health-notes">{r.notes}</p>}
+                </li>
+              ))}
+            </ul>
+          )}
             </>
         )}
 

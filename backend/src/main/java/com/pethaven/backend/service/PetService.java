@@ -5,6 +5,8 @@ import com.pethaven.backend.dto.PetResponse;
 import com.pethaven.backend.entity.Pet;
 import com.pethaven.backend.entity.Shelter;
 import com.pethaven.backend.entity.VerificationStatus;
+import com.pethaven.backend.entity.PetStatus;
+import com.pethaven.backend.exception.BusinessRuleException;
 import com.pethaven.backend.repository.PetRepository;
 import com.pethaven.backend.repository.ShelterRepository;
 import java.util.List;
@@ -52,6 +54,27 @@ public class PetService {
         Pet pet = findOwnPet(userId, petId);
         requireVerified(pet.getShelter());
         apply(pet, req);
+        return PetResponse.from(petRepository.saveAndFlush(pet));
+    }
+
+        @Transactional
+    public PetResponse archive(Long userId, Long petId) {
+        Pet pet = findOwnPet(userId, petId);
+        if (pet.getStatus() != PetStatus.AVAILABLE) {
+            throw new BusinessRuleException("status", "Only available listings can be archived.");
+        }
+        pet.setStatus(PetStatus.ARCHIVED);
+        return PetResponse.from(petRepository.saveAndFlush(pet));
+    }
+
+    @Transactional
+    public PetResponse restore(Long userId, Long petId) {
+        Pet pet = findOwnPet(userId, petId);
+        requireVerified(pet.getShelter());
+        if (pet.getStatus() != PetStatus.ARCHIVED) {
+            throw new BusinessRuleException("status", "Only archived listings can be restored.");
+        }
+        pet.setStatus(PetStatus.AVAILABLE);
         return PetResponse.from(petRepository.saveAndFlush(pet));
     }
 

@@ -29,6 +29,15 @@ public class PetController {
                             @Valid @RequestBody PetRequest req) {
         return petService.update(userId, petId, req);
     }
+    @PatchMapping("/api/pets/{petId}/archive")
+    public PetResponse archive(@AuthenticationPrincipal Long userId, @PathVariable Long petId) {
+        return petService.archive(userId, petId);
+    }
+
+    @PatchMapping("/api/pets/{petId}/restore")
+    public PetResponse restore(@AuthenticationPrincipal Long userId, @PathVariable Long petId) {
+        return petService.restore(userId, petId);
+    }
 
     @GetMapping("/api/shelter/pets")
     public List<PetResponse> listMine(@AuthenticationPrincipal Long userId) {
