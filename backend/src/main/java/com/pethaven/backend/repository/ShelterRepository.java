@@ -12,4 +12,6 @@ public interface ShelterRepository extends JpaRepository<Shelter, Long> {
     Optional<Shelter> findByUser_UserId(Long userId);                   // a shelter's own profile
 
     List<Shelter> findByVerificationStatus(VerificationStatus status);   // admin pending list (FR-054)
+    
+    long countByVerificationStatus(VerificationStatus status);         // FR-058
 }
