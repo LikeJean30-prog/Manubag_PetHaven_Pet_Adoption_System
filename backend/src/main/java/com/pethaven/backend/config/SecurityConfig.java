@@ -40,6 +40,7 @@ public class SecurityConfig {
                 .requestMatchers("/api/pets/**").hasRole("SHELTER")
                 .requestMatchers(HttpMethod.PATCH, "/api/applications/*/decision").hasRole("SHELTER")
                 .requestMatchers("/api/applications/**").hasRole("ADOPTER")
+                .requestMatchers("/api/favorites/**").hasRole("ADOPTER")
                 .anyRequest().authenticated()
             )
             .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);

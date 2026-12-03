@@ -21,6 +21,7 @@ import PetCatalog from '../pages/catalog/PetCatalog'
 import PetDetail from '../pages/catalog/PetDetail'
 import ApplyForm from '../pages/adopter/ApplyForm'
 import MyApplications from '../pages/adopter/MyApplications'
+import MyFavorites from '../pages/adopter/MyFavorites'
 import ShelterApplications from '../pages/shelter/ShelterApplications'
 import ApplicationReview from '../pages/shelter/ApplicationReview'
 
@@ -45,6 +46,7 @@ export default function AppRoutes() {
         <Route element={<ProtectedRoute roles={['ADOPTER']} />}>
           <Route path="/adopter" element={<AdopterDashboard />} />
           <Route path="/adopter/applications" element={<MyApplications />} />
+          <Route path="/adopter/favorites" element={<MyFavorites />} />
           <Route path="/pets/:petId/apply" element={<ApplyForm />} />
         </Route>
 

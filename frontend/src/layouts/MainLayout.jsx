@@ -11,7 +11,7 @@ const MENU = {
     { to: '/adopter', label: 'Home' },
     { to: '/pets', label: 'Find a pet', end: false },
     { to: '/adopter/applications', label: 'My applications', end: false },
-    { label: 'Favorites', soon: true },
+    { to: '/adopter/favorites', label: 'Favorites', end: false },
     { to: '/account', label: 'Profile' },
   ],
   SHELTER: [

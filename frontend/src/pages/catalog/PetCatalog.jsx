@@ -2,7 +2,11 @@ import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { getCatalog } from '../../api/catalogApi'
 import { SPECIES, SEX, SIZE, labelOf, formatAge } from '../../utils/petLabels'
+import FavoriteButton from '../../components/FavoriteButton'
+import { getFavoriteIds } from '../../api/favoriteApi'
+import { getRole } from '../../utils/auth'
 import '../../styles/Catalog.css'
+import '../../styles/Favorites.css'
 
 const AGE_RANGES = [
 { value: '', label: 'Any age' },
@@ -28,6 +32,25 @@ const [data, setData] = useState(null)
 const [error, setError] = useState('')
 const [loading, setLoading] = useState(true)
 const page = Math.max(0, Number(params.get('page') || 0))
+
+const role = getRole()
+const [savedIds, setSavedIds] = useState(() => new Set())
+
+useEffect(() => {
+    if (role !== 'ADOPTER') return
+    getFavoriteIds()
+    .then((ids) => setSavedIds(new Set(ids)))
+    .catch(() => {})
+}, [role])
+
+function handleFavoriteChange(petId, isSaved) {
+    setSavedIds((prev) => {
+    const next = new Set(prev)
+    if (isSaved) next.add(petId)
+    else next.delete(petId)
+    return next
+    })
+}
 
 useEffect(() => {
     const filters = readFilters(params)
@@ -145,7 +168,8 @@ return (
     {data && data.items.length > 0 && (
         <div className={`pet-cards${loading ? ' is-loading' : ''}`}>
         {data.items.map((pet) => (
-            <Link key={pet.petId} to={`/pets/${pet.petId}`} className="pet-card">
+            <div key={pet.petId} className="pet-card-wrap">
+            <Link to={`/pets/${pet.petId}`} className="pet-card">
             <img src={pet.primaryPhotoUrl} alt={`${pet.name}, ${labelOf(SPECIES, pet.species)}`} loading="lazy" />
             <div className="pet-card-body">
                 <h2>{pet.name}</h2>
@@ -156,6 +180,11 @@ return (
                 <p className="pet-card-shelter">{pet.shelterName}</p>
             </div>
             </Link>
+                {role === 'ADOPTER' && (
+                <FavoriteButton petId={pet.petId} petName={pet.name}
+                saved={savedIds.has(pet.petId)} onChange={handleFavoriteChange} />
+            )}
+            </div>
         ))}
         </div>
     )}
