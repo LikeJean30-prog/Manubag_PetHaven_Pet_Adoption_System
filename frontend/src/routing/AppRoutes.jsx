@@ -9,6 +9,7 @@ import AdopterDashboard from '../pages/dashboard/AdopterDashboard'
 import ShelterDashboard from '../pages/dashboard/ShelterDashboard'
 import AdminDashboard from '../pages/dashboard/AdminDashboard'
 import ShelterVerification from '../pages/admin/ShelterVerification'
+import AdminListings from '../pages/admin/AdminListings'
 import EditProfile from '../pages/account/EditProfile'
 import ChangePassword from '../pages/account/ChangePassword'
 import ForgotPassword from '../pages/auth/ForgotPassword'
@@ -64,6 +65,7 @@ export default function AppRoutes() {
         <Route element={<ProtectedRoute roles={['ADMIN']} />}>
           <Route path="/admin" element={<AdminDashboard />} />
           <Route path="/admin/shelters" element={<ShelterVerification />} />
+          <Route path="/admin/listings" element={<AdminListings />} />
         </Route>
 
         <Route path="*" element={<Navigate to="/" replace />} />

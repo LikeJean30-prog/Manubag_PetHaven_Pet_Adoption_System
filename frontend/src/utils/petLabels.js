@@ -70,3 +70,9 @@ export function formatDate(isoDate) {
     month: 'short', day: '2-digit', year: 'numeric',
   })
 }
+
+
+export const MODERATION_STATUS = [
+  { value: 'ACTIVE', label: 'Active' },
+  { value: 'SUSPENDED', label: 'Suspended' },
+]

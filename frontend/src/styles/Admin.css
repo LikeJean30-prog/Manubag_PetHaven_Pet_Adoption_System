@@ -1,0 +1,30 @@
+/* Administrator listings, moderation log and statistics (FR-056 to FR-059, FR-062) */
+.admin-filters { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0 20px; }
+.admin-filters label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 700; color: var(--navy); }
+.admin-filters select { min-width: 180px; }
+
+.admin-sub { font-size: 12px; font-weight: 400; color: var(--muted, #5B6477); margin-top: 2px; max-width: 260px; }
+.admin-actions { min-width: 120px; }
+.admin-section-title { margin: 32px 0 12px; font-size: 20px; }
+
+.mod-status { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+.mod-status-active { background: #E8F6EC; color: #1E6B36; }
+.mod-status-suspended { background: #FDECEC; color: #B42318; }
+
+.btn-danger { background: #B42318; border-color: #B42318; color: #fff; }
+.btn-danger:hover { background: #912018; }
+
+.suspend-form { display: flex; flex-direction: column; gap: 6px; min-width: 240px; }
+.suspend-form label { font-size: 12px; font-weight: 700; }
+.suspend-form textarea { width: 100%; }
+.suspend-buttons { display: flex; gap: 6px; }
+
+.stat-panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-top: 20px; }
+.stat-panel { background: #fff; border: 1px solid #ECEEF2; border-radius: 16px; padding: 18px 20px; }
+.stat-panel h2 { margin: 0 0 12px; font-size: 17px; display: flex; justify-content: space-between; align-items: baseline; }
+.stat-panel h2 span { font-size: 13px; font-weight: 400; color: var(--muted, #5B6477); }
+.stat-list { list-style: none; margin: 0; padding: 0; }
+.stat-list li { display: flex; justify-content: space-between; padding: 8px 0; border-top: 1px solid #F1F3F8; }
+.stat-list li:first-child { border-top: none; }
+
+.table-wrap + .admin-section-title { margin-top: 40px; }

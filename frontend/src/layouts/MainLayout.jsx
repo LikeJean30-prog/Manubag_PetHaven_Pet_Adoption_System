@@ -23,6 +23,7 @@ const MENU = {
   ADMIN: [
     { to: '/admin', label: 'Home' },
     { to: '/admin/shelters', label: 'Shelters' },
+    { to: '/admin/listings', label: 'Listings', end: false },
     { to: '/account', label: 'Profile' },
   ],
 }

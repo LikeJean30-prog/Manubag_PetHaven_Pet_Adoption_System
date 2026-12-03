@@ -138,6 +138,9 @@ export default function MyPets() {
                         <span className={`pet-status pet-status-${pet.status.toLowerCase()}`}>
                           {labelOf(PET_STATUS, pet.status)}
                         </span>
+                          {pet.moderationStatus === 'SUSPENDED' && (
+                          <span className="pet-suspended">Suspended by admin</span>
+                        )}
                       </td>
                       <td>{formatDateTime(pet.createdAt)}</td>
                       <td className="row-actions">

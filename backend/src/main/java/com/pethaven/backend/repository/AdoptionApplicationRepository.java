@@ -21,4 +21,5 @@ public interface AdoptionApplicationRepository extends JpaRepository<AdoptionApp
 
     List<AdoptionApplication> findByPet_PetIdAndStatusInAndApplicationIdNot(
             Long petId, Collection<ApplicationStatus> statuses, Long applicationId);
+             long countByStatus(ApplicationStatus status);                      // FR-058
 }
