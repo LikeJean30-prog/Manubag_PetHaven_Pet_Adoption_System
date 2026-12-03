@@ -26,3 +26,5 @@
 .stat-list { list-style: none; margin: 0; padding: 0; }
 .stat-list li { display: flex; justify-content: space-between; padding: 8px 0; border-top: 1px solid #F1F3F8; }
 .stat-list li:first-child { border-top: none; }
+
+.table-wrap + .admin-section-title { margin-top: 40px; }

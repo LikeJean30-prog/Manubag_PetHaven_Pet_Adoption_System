@@ -154,3 +154,7 @@
   color: #A61B1B;
   background: #FDECEC;
 }
+
+
+/* FR-057: shelter sees when an administrator suspended a listing */
+.pet-suspended { display: inline-block; margin-left: 6px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #FDECEC; color: #B42318; }
