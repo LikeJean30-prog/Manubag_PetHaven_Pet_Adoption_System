@@ -1,0 +1,75 @@
+/* Favorites (FR-035 to FR-038) */
+.pet-card-wrap { position: relative; display: flex; }
+.pet-card-wrap .pet-card { flex: 1; }
+
+.fav-icon { position: absolute; top: 10px; right: 10px; z-index: 1; }
+
+.fav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #E5E7EB;
+  background: #fff;
+  color: #9AA3B5;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  transition: color 0.15s ease, transform 0.1s ease;
+}
+.fav-btn:hover { color: #E2556B; }
+.fav-btn:active { transform: scale(0.94); }
+.fav-btn:disabled { opacity: 0.6; cursor: wait; }
+.fav-btn:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+.fav-btn.is-saved { color: #E2556B; border-color: #F6C9D1; background: #FFF4F6; }
+
+.fav-icon .fav-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  box-shadow: 0 2px 8px rgba(22, 40, 76, 0.15);
+}
+
+.fav-full { margin: 10px 0 4px; }
+.fav-full .fav-btn {
+  width: 100%;
+  padding: 11px 16px;
+  border-radius: 999px;
+  color: var(--navy);
+}
+.fav-full .fav-btn svg { color: #E2556B; }
+
+.fav-error {
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: #B42318;
+  background: #fff;
+  border-radius: 8px;
+  padding: 4px 8px;
+  max-width: 220px;
+}
+.fav-icon .fav-error { position: absolute; right: 0; top: 46px; box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
+
+/* My favorites page */
+.fav-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
+.fav-card {
+  background: #fff;
+  border: 1px solid #ECEEF2;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.fav-card img, .fav-card .fav-noimg {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #F1F3F8;
+  display: block;
+}
+.fav-card.is-unavailable img { filter: grayscale(0.7); opacity: 0.75; }
+.fav-card-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.fav-card-body h2 { margin: 0; font-size: 19px; }
+.fav-card-meta { margin: 0; font-size: 14px; color: var(--muted, #5B6477); }
+.fav-card-note { margin: 0; font-size: 13px; color: var(--muted, #5B6477); }
+.fav-card-actions { display: flex; gap: 8px; margin-top: auto; padding-top: 8px; flex-wrap: wrap; }

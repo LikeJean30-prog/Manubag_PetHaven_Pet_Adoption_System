@@ -3,7 +3,10 @@ import { Link, useParams } from 'react-router-dom'
 import { getPetDetail } from '../../api/catalogApi'
 import { getRole, isLoggedIn } from '../../utils/auth'
 import { SPECIES, SEX, SIZE, VACCINATION, RECORD_TYPE, labelOf, formatAge, formatDate } from '../../utils/petLabels'
+import FavoriteButton from '../../components/FavoriteButton'
+import { getFavoriteIds } from '../../api/favoriteApi'
 import '../../styles/Catalog.css'
+import '../../styles/Favorites.css'
 
 export default function PetDetail() {
 const { petId } = useParams()
@@ -12,6 +15,18 @@ const [error, setError] = useState('')
 const [active, setActive] = useState(0)
 const loggedIn = isLoggedIn()
 const role = getRole()
+
+const [saved, setSaved] = useState(false)
+
+useEffect(() => {
+    setSaved(false)
+    if (role !== 'ADOPTER') return
+    let ignore = false
+    getFavoriteIds()
+    .then((ids) => { if (!ignore) setSaved(ids.includes(Number(petId))) })
+    .catch(() => {})
+    return () => { ignore = true }
+}, [petId, role])
 
 useEffect(() => {
     setDetail(null)
@@ -71,6 +86,10 @@ return (
         </dl>
                 {role === 'ADOPTER' && (
             <Link to={`/pets/${pet.petId}/apply`} className="btn btn-full">Apply to adopt {pet.name}</Link>
+        )}
+                {role === 'ADOPTER' && (
+            <FavoriteButton variant="full" petId={pet.petId} petName={pet.name}
+            saved={saved} onChange={(_, isSaved) => setSaved(isSaved)} />
         )}
         {!loggedIn && (
             <div className="apply-login">
