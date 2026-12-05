@@ -32,13 +32,16 @@ public class AuthService {
     private final ShelterRepository shelterRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
+    private final GeocodingService geocodingService;
 
     public AuthService(UserRepository userRepository, ShelterRepository shelterRepository,
-                       PasswordEncoder passwordEncoder, JwtService jwtService) {
+                       PasswordEncoder passwordEncoder, JwtService jwtService,
+                       GeocodingService geocodingService) {
         this.userRepository = userRepository;
         this.shelterRepository = shelterRepository;
         this.passwordEncoder = passwordEncoder;
         this.jwtService = jwtService;
+        this.geocodingService = geocodingService;
     }
 
     @Transactional
@@ -60,6 +63,8 @@ public class AuthService {
     public Shelter registerShelter(RegisterShelterRequest req) {
         String email = normalizeEmail(req.email());
         ensureEmailIsFree(email);
+        String address = req.address().trim();
+        GeocodingService.GeoPoint point = geocodingService.geocode(address);   // FR-040: reject unknown addresses first
 
         User user = new User();
         user.setEmail(email);
@@ -75,10 +80,11 @@ public class AuthService {
         shelter.setOrganizationName(req.organizationName().trim());
         shelter.setOrganizationType(req.organizationType());
         shelter.setDescription(req.description() == null ? null : req.description().trim());
-        shelter.setAddress(req.address().trim());
+        shelter.setAddress(address);
+        shelter.setLatitude(point.latitude());
+        shelter.setLongitude(point.longitude());
         shelter.setContactNumber(req.phoneNumber().trim());
         shelter.setVerificationStatus(VerificationStatus.PENDING);     // FR-002
-        // Part B: geocode the address here and set latitude/longitude (FR-040)
         return shelterRepository.save(shelter);
     }
 

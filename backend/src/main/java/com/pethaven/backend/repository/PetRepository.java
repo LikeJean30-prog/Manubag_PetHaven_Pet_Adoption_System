@@ -14,4 +14,7 @@ public interface PetRepository extends JpaRepository<Pet, Long>, JpaSpecificatio
     long countByStatus(PetStatus status);                              // FR-058
 
     long countByModerationStatus(ModerationStatus moderationStatus);    // FR-058
+
+    long countByShelter_ShelterIdAndStatusAndModerationStatus(
+            Long shelterId, PetStatus status, ModerationStatus moderationStatus);   // FR-042
 }

@@ -37,6 +37,7 @@ public class SecurityConfig {
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")      // section 8.4: Admin only
                 .requestMatchers("/api/shelter/**").hasRole("SHELTER")
                 .requestMatchers(HttpMethod.GET, "/api/pets/**").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/shelters/map").permitAll()
                 .requestMatchers("/api/pets/**").hasRole("SHELTER")
                 .requestMatchers(HttpMethod.PATCH, "/api/applications/*/decision").hasRole("SHELTER")
                 .requestMatchers("/api/applications/**").hasRole("ADOPTER")

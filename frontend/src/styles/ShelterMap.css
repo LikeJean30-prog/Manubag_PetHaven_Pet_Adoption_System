@@ -1,0 +1,54 @@
+/* Shelter map and directions (FR-041 to FR-046) */
+.map-layout { display: grid; grid-template-columns: 300px 1fr; gap: 18px; align-items: start; }
+@media (max-width: 900px) { .map-layout { grid-template-columns: 1fr; } }
+
+.map-list { display: flex; flex-direction: column; gap: 10px; max-height: 560px; overflow-y: auto; }
+.map-list-item {
+  display: flex; flex-direction: column; gap: 4px; text-align: left;
+  background: #fff; border: 1px solid #ECEEF2; border-radius: 14px; padding: 12px 14px;
+  font: inherit; color: var(--navy); cursor: pointer;
+}
+.map-list-item span { font-size: 13px; color: var(--muted, #5B6477); }
+.map-list-item .map-list-meta { font-weight: 700; color: var(--navy); }
+.map-list-item:hover { border-color: #CBD2E0; }
+.map-list-item.is-selected { border-color: var(--amber, #F5A524); box-shadow: 0 0 0 2px rgba(245, 165, 36, 0.25); }
+.map-list-item:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+
+.map-area { display: flex; flex-direction: column; gap: 12px; }
+.map-canvas { width: 100%; height: 560px; border-radius: 16px; overflow: hidden; border: 1px solid #ECEEF2; }
+
+.map-canvas { z-index: 0; }   /* keep Leaflet below the sidebar and dropdowns */
+
+.map-pin-wrap { background: none; border: none; }
+.map-pin {
+  display: block; width: 26px; height: 26px; margin: 2px;
+  background: #171717; border: 3px solid #fff;
+  border-radius: 50% 50% 50% 0; transform: rotate(-45deg);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+.map-pin.is-selected { background: #C2410C; }
+
+.you-dot {
+  display: block; width: 16px; height: 16px; border-radius: 50%;
+  background: #2F80ED; border: 3px solid #fff; box-shadow: 0 0 0 2px rgba(47, 128, 237, 0.4);
+}
+
+.leaflet-popup-content { margin: 12px 14px; }
+.info-name { display: block; font-size: 15px; margin-bottom: 2px; }
+.info-actions .btn { color: #fff; }
+.info-actions .btn-secondary { color: #121212; }
+.map-credit { margin: 10px 0 0; font-size: 12px; color: #7E7E7D; }
+
+.info-window { color: #1E2A4A; font-size: 14px; max-width: 240px; }
+.info-window p { margin: 0 0 6px; }
+.info-type { font-size: 12px; color: #5B6477; }
+.info-actions { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+
+.directions-panel { background: #fff; border: 1px solid #ECEEF2; border-radius: 16px; padding: 14px 16px; }
+.directions-head { display: flex; justify-content: space-between; align-items: center; }
+.directions-head h2 { margin: 0; font-size: 17px; }
+.link-button { background: none; border: none; color: var(--navy); font-weight: 700; cursor: pointer; text-decoration: underline; }
+.directions-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+.directions-form input { flex: 1; min-width: 200px; }
+.directions-or { font-size: 13px; color: var(--muted, #5B6477); }
+.directions-result { margin: 10px 0 0; font-size: 15px; }

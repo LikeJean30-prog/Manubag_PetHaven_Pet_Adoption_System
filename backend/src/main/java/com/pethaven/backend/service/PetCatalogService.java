@@ -33,14 +33,14 @@ public class PetCatalogService {
     @Transactional(readOnly = true)
     public CatalogPageResponse search(Species species, String breed, Integer minAge, Integer maxAge,
                                       PetSize size, String location, String keyword,
-                                      String sort, int page) {
+                                      Long shelterId, String sort, int page) {
         Sort order = "youngest".equalsIgnoreCase(sort)
                 ? Sort.by(Sort.Order.asc("ageMonths"), Sort.Order.desc("createdAt"))
                 : Sort.by(Sort.Order.desc("createdAt"));
         Pageable pageable = PageRequest.of(Math.max(page, 0), PAGE_SIZE, order);
 
         Page<Pet> result = petRepository.findAll(
-                catalogFilter(species, breed, minAge, maxAge, size, location, keyword), pageable);
+                catalogFilter(species, breed, minAge, maxAge, size, location, keyword, shelterId), pageable);
 
         return new CatalogPageResponse(
                 result.getContent().stream().map(PetCardResponse::from).toList(),
@@ -67,7 +67,8 @@ public class PetCatalogService {
     }
 
     private Specification<Pet> catalogFilter(Species species, String breed, Integer minAge, Integer maxAge,
-                                             PetSize size, String location, String keyword) {
+                                             PetSize size, String location, String keyword,
+                                             Long shelterId) {
         return (root, query, cb) -> {
             Join<Pet, Shelter> shelter = root.join("shelter");
             List<Predicate> rules = new ArrayList<>();
@@ -79,6 +80,9 @@ public class PetCatalogService {
 
             if (species != null) {
                 rules.add(cb.equal(root.get("species"), species));
+            }
+            if (shelterId != null) {                                    // FR-045: pets of one shelter
+                rules.add(cb.equal(shelter.get("shelterId"), shelterId));
             }
             if (size != null) {
                 rules.add(cb.equal(root.get("size"), size));
