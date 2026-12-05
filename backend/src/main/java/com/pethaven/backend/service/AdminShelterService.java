@@ -1,5 +1,7 @@
 package com.pethaven.backend.service;
 
+import com.pethaven.backend.dto.PageResponse;
+
 import com.pethaven.backend.dto.ShelterSummaryResponse;
 import com.pethaven.backend.dto.VerificationDecisionRequest;
 import com.pethaven.backend.entity.Shelter;
@@ -27,10 +29,10 @@ public class AdminShelterService {
     }
 
     @Transactional(readOnly = true)
-    public List<ShelterSummaryResponse> listByStatus(VerificationStatus status) {
-        return shelterRepository.findByVerificationStatus(status).stream()
-                .map(ShelterSummaryResponse::from)
-                .toList();
+    public PageResponse<ShelterSummaryResponse> listByStatus(VerificationStatus status, int page, int size) {
+        return PageResponse.from(
+                shelterRepository.findByVerificationStatus(status, Paging.of(page, size, Paging.newestFirst())),
+                ShelterSummaryResponse::from);
     }
 
     @Transactional

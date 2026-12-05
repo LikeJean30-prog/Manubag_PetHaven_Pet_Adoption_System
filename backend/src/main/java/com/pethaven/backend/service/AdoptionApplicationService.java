@@ -2,9 +2,13 @@ package com.pethaven.backend.service;
 
 import com.pethaven.backend.dto.ApplicationRequest;
 import com.pethaven.backend.dto.ApplicationResponse;
+import com.pethaven.backend.dto.PageResponse;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import com.pethaven.backend.dto.DecisionRequest;
 import com.pethaven.backend.entity.*;
 import com.pethaven.backend.exception.BusinessRuleException;
+import com.pethaven.backend.exception.ConflictException;
 import com.pethaven.backend.repository.AdoptionApplicationRepository;
 import com.pethaven.backend.repository.PetRepository;
 import com.pethaven.backend.repository.ShelterRepository;
@@ -53,7 +57,7 @@ public class AdoptionApplicationService {
 
         applicationRepository.findFirstByAdopter_UserIdAndPet_PetIdAndStatusIn(userId, pet.getPetId(), OPEN)
                 .ifPresent(existing -> {
-                    throw new BusinessRuleException("petId", "You already applied for " + pet.getName()
+                    throw new ConflictException("petId", "You already applied for " + pet.getName()
                             + ". Your application is " + label(existing.getStatus()) + ".");
                 });
 
@@ -94,13 +98,14 @@ public class AdoptionApplicationService {
     }
 
     @Transactional(readOnly = true)
-    public List<ApplicationResponse> listForShelter(Long userId, ApplicationStatus status) {
+    public PageResponse<ApplicationResponse> listForShelter(Long userId, ApplicationStatus status, int page, int size) {
         Shelter shelter = shelterRepository.findByUser_UserId(userId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Shelter profile not found."));
-        List<AdoptionApplication> applications = status == null
-                ? applicationRepository.findByPet_Shelter_ShelterIdOrderByCreatedAtDesc(shelter.getShelterId())
-                : applicationRepository.findByPet_Shelter_ShelterIdAndStatusOrderByCreatedAtDesc(shelter.getShelterId(), status);
-        return applications.stream().map(ApplicationResponse::from).toList();
+        Pageable pageable = Paging.of(page, size, Paging.newestFirst());       // hardening: paginated
+        Page<AdoptionApplication> applications = status == null
+                ? applicationRepository.findByPet_Shelter_ShelterId(shelter.getShelterId(), pageable)
+                : applicationRepository.findByPet_Shelter_ShelterIdAndStatus(shelter.getShelterId(), status, pageable);
+        return PageResponse.from(applications, ApplicationResponse::from);
     }
 
     @Transactional(readOnly = true)
@@ -112,7 +117,7 @@ public class AdoptionApplicationService {
     public ApplicationResponse decide(Long userId, Long applicationId, DecisionRequest req) {
         AdoptionApplication application = findOwnedByShelter(userId, applicationId);
         if (!OPEN.contains(application.getStatus())) {
-            throw new BusinessRuleException("decision",
+            throw new ConflictException("decision",
                     "This application is already " + label(application.getStatus()) + ".");
         }
 
@@ -123,7 +128,7 @@ public class AdoptionApplicationService {
         switch (req.decision()) {
             case UNDER_REVIEW -> {
                 if (application.getStatus() != ApplicationStatus.SUBMITTED) {
-                    throw new BusinessRuleException("decision", "This application is already under review.");
+                    throw new ConflictException("decision", "This application is already under review.");
                 }
                 application.setStatus(ApplicationStatus.UNDER_REVIEW);
                 if (remarks != null) {

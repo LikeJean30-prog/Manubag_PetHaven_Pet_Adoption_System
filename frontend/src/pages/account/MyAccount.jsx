@@ -59,7 +59,16 @@ export default function MyAccount() {
           <dl className="details">
             <dt>Type</dt><dd>{shelter.organizationType}</dd>
             <dt>Contact</dt><dd>{shelter.contactNumber || '—'}</dd>
-            <dt>Address</dt><dd>{shelter.address}</dd>
+            <dt>Address</dt>
+            <dd>
+              {shelter.address}
+              {!shelter.onMap && (
+                <small className="hint">
+                  Not on the shelter map yet: the map service was unavailable when this address was saved.
+                  Save your profile again later to add it.
+                </small>
+              )}
+            </dd>
             <dt>Description</dt><dd>{shelter.description || '—'}</dd>
           </dl>
         </section>

@@ -1,0 +1,27 @@
+.not-found {
+  max-width: 520px;
+  margin: 64px auto;
+  padding: 40px 24px;
+  text-align: center;
+}
+.not-found-code {
+  margin: 0;
+  font-size: 72px;
+  font-weight: 700;
+  letter-spacing: -2px;
+  color: var(--chalk-edge, #e6e2dc);
+}
+.not-found h1 { margin: 8px 0 12px; }
+.not-found code {
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--chalk, #fbfaf9);
+  word-break: break-all;
+}
+.not-found-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 24px;
+}

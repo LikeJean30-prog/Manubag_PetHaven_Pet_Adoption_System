@@ -2,6 +2,7 @@ package com.pethaven.backend.controller;
 
 import com.pethaven.backend.dto.ApplicationRequest;
 import com.pethaven.backend.dto.ApplicationResponse;
+import com.pethaven.backend.dto.PageResponse;
 import com.pethaven.backend.dto.DecisionRequest;
 import com.pethaven.backend.entity.ApplicationStatus;
 import com.pethaven.backend.service.AdoptionApplicationService;
@@ -46,9 +47,11 @@ public class AdoptionApplicationController {
     }
 
     @GetMapping("/api/shelter/applications")
-    public List<ApplicationResponse> forShelter(@AuthenticationPrincipal Long userId,
-                                                @RequestParam(required = false) ApplicationStatus status) {
-        return applicationService.listForShelter(userId, status);
+    public PageResponse<ApplicationResponse> forShelter(@AuthenticationPrincipal Long userId,
+                                                        @RequestParam(required = false) ApplicationStatus status,
+                                                        @RequestParam(defaultValue = "0") int page,
+                                                        @RequestParam(defaultValue = "20") int size) {
+        return applicationService.listForShelter(userId, status, page, size);
     }
 
     @GetMapping("/api/shelter/applications/{applicationId}")

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { getShelterApplications } from '../../api/applicationApi'
+import Pager from '../../components/Pager'
 import { APP_STATUS, labelOf } from '../../utils/petLabels'
 import { formatDateTime } from '../../utils/dates'
 import '../../styles/Pets.css'
@@ -11,18 +12,20 @@ const TABS = [{ value: '', label: 'All' }, ...APP_STATUS]
 export default function ShelterApplications() {
 const [params, setParams] = useSearchParams()
 const status = params.get('status') || ''
-const [apps, setApps] = useState(null)
+const page = Math.max(Number(params.get('page')) || 0, 0)
+const [data, setData] = useState(null)
+const apps = data ? data.items : null
 const [error, setError] = useState('')
 
 useEffect(() => {
     let ignore = false
-    setApps(null)
+    setData(null)
     setError('')
-    getShelterApplications(status)
-    .then((data) => { if (!ignore) setApps(data) })
+    getShelterApplications(status, page)
+    .then((result) => { if (!ignore) setData(result) })
     .catch((err) => { if (!ignore) setError(err.response?.data?.message || 'Could not load applications.') })
     return () => { ignore = true }
-}, [status])
+}, [status, page])
 
 return (
     <div className="page-wide">
@@ -90,6 +93,7 @@ return (
         </table>
         </div>
     )}
+    <Pager data={data} onPage={(next) => setParams(status ? { status, page: next } : { page: next })} />
     </div>
 )
 }

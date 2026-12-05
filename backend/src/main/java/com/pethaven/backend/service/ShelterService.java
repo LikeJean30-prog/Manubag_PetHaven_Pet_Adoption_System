@@ -1,5 +1,9 @@
 package com.pethaven.backend.service;
 
+import com.pethaven.backend.exception.ExternalServiceException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import com.pethaven.backend.dto.ShelterMapResponse;
 import com.pethaven.backend.dto.ShelterSummaryResponse;
 import com.pethaven.backend.dto.UpdateShelterProfileRequest;
@@ -17,6 +21,8 @@ import org.springframework.web.server.ResponseStatusException;
 
 @Service
 public class ShelterService {
+
+    private static final Logger log = LoggerFactory.getLogger(ShelterService.class);
 
     private final ShelterRepository shelterRepository;
     private final PetRepository petRepository;
@@ -43,9 +49,16 @@ public class ShelterService {
         // FR-040: geocode when the address changes (or was never geocoded); an unknown address is rejected
         boolean addressChanged = !newAddress.equalsIgnoreCase(shelter.getAddress());
         if (addressChanged || shelter.getLatitude() == null || shelter.getLongitude() == null) {
-            GeocodingService.GeoPoint point = geocodingService.geocode(newAddress);
-            shelter.setLatitude(point.latitude());
-            shelter.setLongitude(point.longitude());
+            try {
+                GeocodingService.GeoPoint point = geocodingService.geocode(newAddress);
+                shelter.setLatitude(point.latitude());
+                shelter.setLongitude(point.longitude());
+            } catch (ExternalServiceException e) {
+                // Fallback: save the profile anyway; coordinates are cleared so the next save tries again
+                log.warn("Shelter {} saved without map location because geocoding is unavailable", shelter.getShelterId());
+                shelter.setLatitude(null);
+                shelter.setLongitude(null);
+            }
         }
 
         shelter.setOrganizationName(req.organizationName().trim());

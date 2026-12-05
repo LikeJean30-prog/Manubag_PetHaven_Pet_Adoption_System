@@ -1,4 +1,4 @@
-import { Navigate, Route, Routes } from 'react-router-dom'
+import { Route, Routes } from 'react-router-dom'
 import MainLayout from '../layouts/MainLayout'
 import Notifications from '../pages/Notifications'
 import ProtectedRoute from './ProtectedRoute'
@@ -27,6 +27,7 @@ import MyApplications from '../pages/adopter/MyApplications'
 import MyFavorites from '../pages/adopter/MyFavorites'
 import ShelterApplications from '../pages/shelter/ShelterApplications'
 import ApplicationReview from '../pages/shelter/ApplicationReview'
+import NotFound from '../pages/NotFound'
 
 export default function AppRoutes() {
   return (
@@ -72,7 +73,7 @@ export default function AppRoutes() {
           <Route path="/admin/listings" element={<AdminListings />} />
         </Route>
 
-        <Route path="*" element={<Navigate to="/" replace />} />
+        <Route path="*" element={<NotFound />} />
       </Route>
 
     </Routes>

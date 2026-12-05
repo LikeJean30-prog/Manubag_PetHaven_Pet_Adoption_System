@@ -14,7 +14,6 @@ import '../../styles/Dashboard.css'
 import '../../styles/Applications.css'
 import '../../styles/Pets.css'
 
-const TO_REVIEW = ['SUBMITTED', 'UNDER_REVIEW']
 
 export default function ShelterDashboard() {
   // undefined = loading, null = request failed
@@ -25,12 +24,18 @@ export default function ShelterDashboard() {
 
   useEffect(() => {
     let ignore = false
-    Promise.allSettled([getMyShelter(), getMyPets(), getShelterApplications()]).then(([s, p, a]) => {
+    // Applications are paginated: ask only for what the dashboard shows (newest 4 submitted + counts)
+    Promise.allSettled([
+      getMyShelter(), getMyPets(),
+      getShelterApplications('SUBMITTED', 0, 4), getShelterApplications('UNDER_REVIEW', 0, 1),
+    ]).then(([s, p, a, r]) => {
       if (ignore) return
       if (s.status === 'fulfilled') setShelter(s.value)
       else { setShelter(null); setMessage(readApiError(s.reason).message) }
       setPets(p.status === 'fulfilled' ? p.value : null)
-      setApps(a.status === 'fulfilled' ? a.value : null)
+      setApps(a.status === 'fulfilled' && r.status === 'fulfilled'
+        ? { submitted: a.value.items, toReview: a.value.totalItems + r.value.totalItems }
+        : null)
     })
     return () => { ignore = true }
   }, [])
@@ -40,7 +45,7 @@ export default function ShelterDashboard() {
   const count = (petStatus) => statValue(pets, (list) => list.filter((p) => p.status === petStatus).length)
 
   // Needs your attention: newest submitted applications + pets hidden for lack of a photo
-  const submitted = apps ? newestFirst(apps.filter((a) => a.status === 'SUBMITTED')).slice(0, 4) : apps
+  const submitted = apps ? newestFirst(apps.submitted) : apps
   const missingPhotos = pets ? pets.filter((p) => p.photos.length === 0 && p.status === 'AVAILABLE').length : 0
   const attentionLoading = apps === undefined
   const nothingToDo = !attentionLoading && (submitted?.length ?? 0) === 0 && missingPhotos === 0
@@ -80,7 +85,7 @@ export default function ShelterDashboard() {
         <StatTile tone="blue" label="Adopted" to="/shelter/pets" value={count('ADOPTED')} caption="Found a home" />
         <StatTile tone="gold" label="Archived" to="/shelter/pets" value={count('ARCHIVED')} caption="Hidden from the catalog" />
         <StatTile tone="orange" label="Applications to review" to="/shelter/applications"
-                  value={statValue(apps, (list) => list.filter((a) => TO_REVIEW.includes(a.status)).length)}
+                  value={statValue(apps, (a) => a.toReview)}
                   caption="Submitted or under review" />
       </div>
 

@@ -2,6 +2,7 @@ package com.pethaven.backend.controller;
 
 import com.pethaven.backend.dto.AdminPetResponse;
 import com.pethaven.backend.dto.ModerationActionResponse;
+import com.pethaven.backend.dto.PageResponse;
 import com.pethaven.backend.dto.SuspendRequest;
 import com.pethaven.backend.entity.ModerationStatus;
 import com.pethaven.backend.entity.PetStatus;
@@ -23,10 +24,12 @@ public class AdminPetController {
     }
 
     @GetMapping("/pets")
-    public List<AdminPetResponse> list(@RequestParam(required = false) Long shelterId,
-                                       @RequestParam(required = false) PetStatus status,
-                                       @RequestParam(required = false) ModerationStatus moderationStatus) {
-        return adminPetService.list(shelterId, status, moderationStatus);
+    public PageResponse<AdminPetResponse> list(@RequestParam(required = false) Long shelterId,
+                                               @RequestParam(required = false) PetStatus status,
+                                               @RequestParam(required = false) ModerationStatus moderationStatus,
+                                               @RequestParam(defaultValue = "0") int page,
+                                               @RequestParam(defaultValue = "20") int size) {
+        return adminPetService.list(shelterId, status, moderationStatus, page, size);
     }
 
     @PatchMapping("/pets/{petId}/suspend")

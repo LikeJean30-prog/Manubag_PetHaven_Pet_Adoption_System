@@ -1,5 +1,7 @@
 package com.pethaven.backend.service;
 
+import com.pethaven.backend.dto.PageResponse;
+
 import com.pethaven.backend.dto.AdminPetResponse;
 import com.pethaven.backend.dto.ModerationActionResponse;
 import com.pethaven.backend.entity.*;
@@ -34,7 +36,8 @@ public class AdminPetService {
 
     // FR-056: all listings, filtered by shelter, pet status and moderation status
     @Transactional(readOnly = true)
-    public List<AdminPetResponse> list(Long shelterId, PetStatus status, ModerationStatus moderationStatus) {
+    public PageResponse<AdminPetResponse> list(Long shelterId, PetStatus status, ModerationStatus moderationStatus,
+                                              int page, int size) {
         Specification<Pet> filter = (root, query, cb) -> {
             List<Predicate> rules = new ArrayList<>();
             if (shelterId != null) {
@@ -48,9 +51,9 @@ public class AdminPetService {
             }
             return cb.and(rules.toArray(new Predicate[0]));
         };
-        return petRepository.findAll(filter, Sort.by(Sort.Order.desc("createdAt"))).stream()
-                .map(p -> AdminPetResponse.from(p, latestSuspendReason(p)))
-                .toList();
+        return PageResponse.from(                                              // hardening: paginated
+                petRepository.findAll(filter, Paging.of(page, size, Paging.newestFirst())),
+                p -> AdminPetResponse.from(p, latestSuspendReason(p)));
     }
 
     // FR-057: suspend with a required reason; hidden from the catalog and logged

@@ -1,15 +1,16 @@
 import client from './client'
 
-export const listShelters = (status) =>
-  client.get('/admin/shelters', { params: { status } }).then((res) => res.data)
+// Paginated lists return { items, page, totalPages, totalItems, pageSize }
+export const listShelters = (status, page = 0, size = 20) =>
+  client.get('/admin/shelters', { params: { status, page, size } }).then((res) => res.data)
 
 export const decideShelter = (id, body) =>
   client.patch(`/admin/shelters/${id}/verification`, body).then((res) => res.data)
 
 
 // FR-056 to FR-059, FR-062: listing moderation and statistics
-export const listAdminPets = (filters) =>
-  client.get('/admin/pets', { params: filters }).then((res) => res.data)
+export const listAdminPets = (filters, page = 0, size = 20) =>
+  client.get('/admin/pets', { params: { ...filters, page, size } }).then((res) => res.data)
 
 export const suspendPet = (petId, reason) =>
   client.patch(`/admin/pets/${petId}/suspend`, { reason }).then((res) => res.data)
