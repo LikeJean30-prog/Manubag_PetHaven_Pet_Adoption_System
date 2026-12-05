@@ -11,10 +11,13 @@ import com.pethaven.backend.entity.User;
 import com.pethaven.backend.entity.VerificationStatus;
 import com.pethaven.backend.exception.AccountUnavailableException;
 import com.pethaven.backend.exception.EmailAlreadyUsedException;
+import com.pethaven.backend.exception.ExternalServiceException;
 import com.pethaven.backend.exception.InvalidCredentialsException;
 import com.pethaven.backend.repository.ShelterRepository;
 import com.pethaven.backend.repository.UserRepository;
 import com.pethaven.backend.security.JwtService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -27,6 +30,8 @@ public class AuthService {
 
     private static final int MAX_FAILED_ATTEMPTS = 5;
     private static final int LOCK_MINUTES = 15;
+
+    private static final Logger log = LoggerFactory.getLogger(AuthService.class);
 
     private final UserRepository userRepository;
     private final ShelterRepository shelterRepository;
@@ -64,7 +69,7 @@ public class AuthService {
         String email = normalizeEmail(req.email());
         ensureEmailIsFree(email);
         String address = req.address().trim();
-        GeocodingService.GeoPoint point = geocodingService.geocode(address);   // FR-040: reject unknown addresses first
+        GeocodingService.GeoPoint point = geocodeOrNull(address);   // FR-040: unknown addresses are still rejected
 
         User user = new User();
         user.setEmail(email);
@@ -81,11 +86,22 @@ public class AuthService {
         shelter.setOrganizationType(req.organizationType());
         shelter.setDescription(req.description() == null ? null : req.description().trim());
         shelter.setAddress(address);
-        shelter.setLatitude(point.latitude());
-        shelter.setLongitude(point.longitude());
+        shelter.setLatitude(point == null ? null : point.latitude());
+        shelter.setLongitude(point == null ? null : point.longitude());
         shelter.setContactNumber(req.phoneNumber().trim());
         shelter.setVerificationStatus(VerificationStatus.PENDING);     // FR-002
         return shelterRepository.save(shelter);
+    }
+
+    // Fallback: if OpenStreetMap is down or slow, registration still works; the shelter is placed on the map
+    // the next time its profile is saved (ShelterService geocodes when the coordinates are missing)
+    private GeocodingService.GeoPoint geocodeOrNull(String address) {
+        try {
+            return geocodingService.geocode(address);
+        } catch (ExternalServiceException e) {
+            log.warn("Shelter registered without map location because geocoding is unavailable");
+            return null;
+        }
     }
 
     @Transactional(noRollbackFor = InvalidCredentialsException.class)
