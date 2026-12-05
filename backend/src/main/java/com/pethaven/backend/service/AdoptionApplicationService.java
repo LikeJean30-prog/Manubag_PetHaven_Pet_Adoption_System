@@ -26,15 +26,18 @@ public class AdoptionApplicationService {
     private final PetRepository petRepository;
     private final UserRepository userRepository;
     private final ShelterRepository shelterRepository;
+    private final NotificationService notificationService;
 
     public AdoptionApplicationService(AdoptionApplicationRepository applicationRepository,
                                       PetRepository petRepository,
                                       UserRepository userRepository,
-                                      ShelterRepository shelterRepository) {
+                                      ShelterRepository shelterRepository,
+                                      NotificationService notificationService) {
         this.applicationRepository = applicationRepository;
         this.petRepository = petRepository;
         this.userRepository = userRepository;
         this.shelterRepository = shelterRepository;
+        this.notificationService = notificationService;
     }
 
     @Transactional
@@ -66,7 +69,9 @@ public class AdoptionApplicationService {
         application.setOtherPets(trimToNull(req.otherPets()));
         application.setPriorExperience(trimToNull(req.priorExperience()));
         application.setConfirmed(true);
-        return ApplicationResponse.from(applicationRepository.save(application));
+        AdoptionApplication saved = applicationRepository.save(application);
+        notificationService.newApplication(saved);                         // FR-052
+        return ApplicationResponse.from(saved);
     }
 
     @Transactional(readOnly = true)
@@ -151,12 +156,15 @@ public class AdoptionApplicationService {
                     other.setRemarks("Pet already adopted");
                     other.setReviewedBy(reviewer);
                     other.setDecidedAt(now);
+                    notificationService.applicationStatusChanged(other);            // FR-048
                 }
             }
             default -> throw new BusinessRuleException("decision", "Choose Under review, Approved or Rejected.");
         }
 
-        return ApplicationResponse.from(applicationRepository.saveAndFlush(application));
+        AdoptionApplication saved = applicationRepository.saveAndFlush(application);
+        notificationService.applicationStatusChanged(saved);                  // FR-048, FR-049
+        return ApplicationResponse.from(saved);
     }
 
     private AdoptionApplication find(Long applicationId) {
