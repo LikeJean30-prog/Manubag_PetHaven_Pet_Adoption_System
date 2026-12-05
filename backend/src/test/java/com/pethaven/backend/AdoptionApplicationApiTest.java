@@ -151,6 +151,27 @@ class AdoptionApplicationApiTest extends ApiTestSupport {
     }
 
     @Test
+    void shelterApplications_arePaginatedAndPageSizeIsCapped() throws Exception {
+        Shelter shelter = createVerifiedShelter();
+        Pet pet = createAvailablePet(shelter);
+        for (int i = 0; i < 3; i++) {
+            createApplication(createUser(Role.ADOPTER), pet);
+        }
+
+        mvc.perform(get("/api/shelter/applications").param("page", "0").param("size", "2")
+                        .header("Authorization", bearer(shelter.getUser())))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.items", hasSize(2)))
+                .andExpect(jsonPath("$.totalItems").value(3))
+                .andExpect(jsonPath("$.totalPages").value(2));
+
+        mvc.perform(get("/api/shelter/applications").param("size", "5000")      // cannot ask for unlimited rows
+                        .header("Authorization", bearer(shelter.getUser())))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.pageSize").value(100));
+    }
+
+    @Test
     void unknownApiPath_returns404JsonWithoutInternalDetails() throws Exception {
         mvc.perform(get("/api/does-not-exist").header("Authorization", bearer(createUser(Role.ADOPTER))))
                 .andExpect(status().isNotFound())

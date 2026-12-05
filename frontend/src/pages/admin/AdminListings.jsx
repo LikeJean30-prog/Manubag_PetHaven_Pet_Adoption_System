@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { getModerationLog, listAdminPets, listShelters, reinstatePet, suspendPet } from '../../api/adminApi'
+import Pager from '../../components/Pager'
 import { readApiError } from '../../utils/errors'
 import { formatDateTime } from '../../utils/dates'
 import { SPECIES, PET_STATUS, MODERATION_STATUS, labelOf } from '../../utils/petLabels'
@@ -10,7 +11,9 @@ import '../../styles/Admin.css'
 export default function AdminListings() {
   const [filters, setFilters] = useState({ shelterId: '', status: '', moderationStatus: '' })
   const [shelters, setShelters] = useState([])
-  const [pets, setPets] = useState(null)
+  const [data, setData] = useState(null)
+  const [page, setPage] = useState(0)
+  const pets = data ? data.items : null
   const [log, setLog] = useState([])
   const [reloadKey, setReloadKey] = useState(0)
   const [message, setMessage] = useState('')
@@ -21,25 +24,26 @@ export default function AdminListings() {
   const [busyId, setBusyId] = useState(null)
 
   useEffect(() => {
-    listShelters('VERIFIED').then(setShelters).catch(() => {})
+    listShelters('VERIFIED', 0, 100).then((data) => setShelters(data.items)).catch(() => {})
   }, [])
 
   useEffect(() => {
     let ignore = false
     const params = {}
     Object.entries(filters).forEach(([key, value]) => { if (value) params[key] = value })
-    setPets(null)
-    listAdminPets(params)
-      .then((data) => { if (!ignore) setPets(data) })
+    setData(null)
+    listAdminPets(params, page)
+      .then((result) => { if (!ignore) setData(result) })
       .catch((err) => { if (!ignore) setMessage(readApiError(err).message) })
     getModerationLog()
       .then((data) => { if (!ignore) setLog(data) })
       .catch(() => {})
     return () => { ignore = true }
-  }, [filters, reloadKey])
+  }, [filters, page, reloadKey])
 
   function handleFilter(e) {
     setFilters({ ...filters, [e.target.name]: e.target.value })
+    setPage(0)
   }
 
   function startSuspend(pet) {
@@ -193,6 +197,7 @@ export default function AdminListings() {
           </table>
         </div>
       )}
+      <Pager data={data} onPage={setPage} />
 
       <h2 className="admin-section-title">Moderation log</h2>
       {log.length === 0 ? (

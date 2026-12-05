@@ -35,7 +35,7 @@ export default function AdminDashboard() {
       const [user, s, shelters, actions] = settledValues(results)
       setMe(user)
       setStats(s)
-      setPending(shelters)
+      setPending(shelters ? shelters.items : shelters)        // paginated: first page is enough here
       setLog(actions)
     })
     return () => { ignore = true }

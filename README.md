@@ -75,11 +75,11 @@ cd backend
 ```
 The tests use an in-memory H2 database and test-only settings (`backend/src/test/resources/test.properties`),
 so they need **no `.env`, no internet and no real API keys**, and they never touch Supabase.
-Expected result: `Tests run: 14, Failures: 0, Errors: 0` and `BUILD SUCCESS`.
+Expected result: `Tests run: 15, Failures: 0, Errors: 0` and `BUILD SUCCESS`.
 
 | Test class | What it covers |
 |---|---|
-| `AdoptionApplicationApiTest` | Core feature (adoption applications): valid request (201), validation error (400), no token (401), wrong role (403), duplicate application (409), another user's record (403), auto-rejection of other applications on approval, own records only, unknown API path (404) |
+| `AdoptionApplicationApiTest` | Core feature (adoption applications): valid request (201), validation error (400), no token (401), wrong role (403), duplicate application (409), another user's record (403), auto-rejection of other applications on approval, own records only, pagination with a capped page size, unknown API path (404) |
 | `ExternalIntegrationFailureTest` | Cloudinary down (502 with a friendly message, nothing saved), OpenStreetMap Nominatim down (shelter still registers without a map location), geocoding timeout or connection error |
 | `BackendApplicationTests` | The application starts with the test settings |
 

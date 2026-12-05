@@ -2,6 +2,9 @@ package com.pethaven.backend.service;
 
 import com.pethaven.backend.dto.ApplicationRequest;
 import com.pethaven.backend.dto.ApplicationResponse;
+import com.pethaven.backend.dto.PageResponse;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import com.pethaven.backend.dto.DecisionRequest;
 import com.pethaven.backend.entity.*;
 import com.pethaven.backend.exception.BusinessRuleException;
@@ -95,13 +98,14 @@ public class AdoptionApplicationService {
     }
 
     @Transactional(readOnly = true)
-    public List<ApplicationResponse> listForShelter(Long userId, ApplicationStatus status) {
+    public PageResponse<ApplicationResponse> listForShelter(Long userId, ApplicationStatus status, int page, int size) {
         Shelter shelter = shelterRepository.findByUser_UserId(userId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Shelter profile not found."));
-        List<AdoptionApplication> applications = status == null
-                ? applicationRepository.findByPet_Shelter_ShelterIdOrderByCreatedAtDesc(shelter.getShelterId())
-                : applicationRepository.findByPet_Shelter_ShelterIdAndStatusOrderByCreatedAtDesc(shelter.getShelterId(), status);
-        return applications.stream().map(ApplicationResponse::from).toList();
+        Pageable pageable = Paging.of(page, size, Paging.newestFirst());       // hardening: paginated
+        Page<AdoptionApplication> applications = status == null
+                ? applicationRepository.findByPet_Shelter_ShelterId(shelter.getShelterId(), pageable)
+                : applicationRepository.findByPet_Shelter_ShelterIdAndStatus(shelter.getShelterId(), status, pageable);
+        return PageResponse.from(applications, ApplicationResponse::from);
     }
 
     @Transactional(readOnly = true)

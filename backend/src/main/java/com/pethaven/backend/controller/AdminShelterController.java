@@ -1,5 +1,6 @@
 package com.pethaven.backend.controller;
 
+import com.pethaven.backend.dto.PageResponse;
 import com.pethaven.backend.dto.ShelterSummaryResponse;
 import com.pethaven.backend.dto.VerificationDecisionRequest;
 import com.pethaven.backend.entity.VerificationStatus;
@@ -21,8 +22,10 @@ public class AdminShelterController {
     }
 
     @GetMapping
-    public List<ShelterSummaryResponse> list(@RequestParam(defaultValue = "PENDING") VerificationStatus status) {
-        return adminShelterService.listByStatus(status);
+    public PageResponse<ShelterSummaryResponse> list(@RequestParam(defaultValue = "PENDING") VerificationStatus status,
+                                                     @RequestParam(defaultValue = "0") int page,
+                                                     @RequestParam(defaultValue = "20") int size) {
+        return adminShelterService.listByStatus(status, page, size);
     }
 
     @PatchMapping("/{id}/verification")

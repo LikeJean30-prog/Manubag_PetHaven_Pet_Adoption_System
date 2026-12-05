@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { listShelters, decideShelter } from '../../api/adminApi'
+import Pager from '../../components/Pager'
 import { readApiError } from '../../utils/errors'
 import { formatDateTime } from '../../utils/dates'
 import StatusBadge from '../../components/StatusBadge'
@@ -13,7 +14,9 @@ const TAB_LABELS = { PENDING: 'Pending', VERIFIED: 'Verified', REJECTED: 'Reject
 export default function ShelterVerification() {
   const [status, setStatus] = useState('PENDING')
   const [reloadKey, setReloadKey] = useState(0)
-  const [shelters, setShelters] = useState([])
+  const [data, setData] = useState(null)
+  const [page, setPage] = useState(0)
+  const shelters = data ? data.items : []
   const [loading, setLoading] = useState(true)
   const [message, setMessage] = useState('')
   const [rejectingId, setRejectingId] = useState(null)
@@ -23,11 +26,11 @@ export default function ShelterVerification() {
   useEffect(() => {
     setLoading(true)
     setMessage('')
-    listShelters(status)
-      .then(setShelters)
+    listShelters(status, page)
+      .then(setData)
       .catch((err) => setMessage(readApiError(err).message))
       .finally(() => setLoading(false))
-  }, [status, reloadKey])
+  }, [status, page, reloadKey])
 
   async function handleVerify(id) {
     try {
@@ -59,7 +62,7 @@ export default function ShelterVerification() {
         {TABS.map((tab) => (
           <button key={tab} type="button" aria-pressed={status === tab}
                   className={status === tab ? 'tab active' : 'tab'}
-                  onClick={() => setStatus(tab)}>
+                  onClick={() => { setStatus(tab); setPage(0) }}>
             {TAB_LABELS[tab]}
           </button>
         ))}
@@ -112,6 +115,7 @@ export default function ShelterVerification() {
           )}
         </article>
       ))}
+      <Pager data={data} onPage={setPage} />
     </div>
   )
 }
