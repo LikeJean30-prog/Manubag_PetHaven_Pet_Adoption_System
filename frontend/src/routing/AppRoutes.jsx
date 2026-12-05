@@ -1,5 +1,6 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import MainLayout from '../layouts/MainLayout'
+import Notifications from '../pages/Notifications'
 import ProtectedRoute from './ProtectedRoute'
 import Home from '../pages/Home'
 import Login from '../pages/auth/Login'
@@ -44,6 +45,7 @@ export default function AppRoutes() {
           <Route path="/account" element={<MyAccount />} />
           <Route path="/account/edit" element={<EditProfile />} />
           <Route path="/account/password" element={<ChangePassword />} />
+          <Route path="/notifications" element={<Notifications />} />
         </Route>
 
         <Route element={<ProtectedRoute roles={['ADOPTER']} />}>

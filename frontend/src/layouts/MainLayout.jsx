@@ -3,6 +3,8 @@ import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-do
 import { isLoggedIn, clearSession, getRole, dashboardPath } from '../utils/auth'
 import { getMe } from '../api/authApi'
 import Logo from '../components/brand/Logo'
+import NotificationBell from '../components/NotificationBell'
+import '../styles/Notifications.css'
 import githubIcon from '../images/github.png'
 import '../styles/MainLayout.css'
 
@@ -225,6 +227,8 @@ export default function MainLayout() {
               <span /><span /><span />
             </button>
 
+            <div className="topbar-right">
+            {(role === 'ADOPTER' || role === 'SHELTER') && <NotificationBell />}
             <div className="user-menu" ref={menuRef}>
               <button
                 type="button"
@@ -249,6 +253,7 @@ export default function MainLayout() {
                   <button type="button" onClick={handleLogout}>Log out</button>
                 </div>
               )}
+            </div>
             </div>
           </header>
 
