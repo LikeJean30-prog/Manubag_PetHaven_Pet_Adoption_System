@@ -1,24 +1,89 @@
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Inter:wght@400;500;600;700&display=swap');
 
+/* Contrast notes (WCAG, NFR-016) are against #ffffff unless stated. */
 :root {
-  --navy: #16284C;
-  --navy-dark: #0E1A33;
-  --cream: #EFE8DA;
-  --amber: #FFB547;
-  --white: #FFFFFF;
+  /* ---- Type ---- */
+  --font-heading: 'DM Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --heading-weight: 500;
+  --heading-tracking: -0.02em;
 
-  --page-bg: #F7F8FA;
-  --surface: #FFFFFF;
-  --line: #E6E8EE;
-  --line-soft: #ECEEF2;
-  --muted: #5B6477;
-  --hover-bg: #F4F6F9;
+  /* ---- Neutrals ---- */
+  --canvas: #ffffff;          /* page background */
+  --chalk: #fbfaf9;           /* warm surface: cards, panels */
+  --chalk-edge: #f2f0ed;      /* hairlines, dividers on chalk */
+  --ink: #121212;             /* headings, 18.7:1 */
+  --text: #474645;            /* body copy, 9.4:1 (9.0:1 on chalk) */
+  --muted-ui: #7e7e7d;        /* guide value, 4.1:1: icons/borders/focus rings, not text */
+  --text-muted: #6b6b6a;      /* muted TEXT, 5.3:1 (5.1:1 on chalk) */
+  --placeholder: #767676;     /* input placeholder, 4.5:1 (placeholders are text) */
+  --field-edge: #949391;      /* input/select border, 3.1:1 (WCAG 1.4.11 non-text) */
 
-  --success-bg: #E8F6EC;
-  --success-text: #1E6B36;
-  --error-bg: #FDECEC;
-  --error-text: #A61B1B;
-  --info-bg: #EEF1F6;
+  /* ---- Actions ---- */
+  --action: #171717;          /* primary button bg, white text 17.9:1 */
+  --action-hover: #121212;
+  --action-text: #ffffff;
+  --secondary: #f6f4ef;       /* secondary button bg, ink text 17.0:1 */
+  --secondary-hover: #eae6dd; /* rgb(234,230,221), ink text 15.0:1 */
+
+  /* ---- Accents: small "islands" only (fills, dots, badges) ----
+     Raw accents fail 4.5:1 as text on white, so use the -text variants for text. */
+  --blue: #3784f4;            /* 3.6:1 - fill only */
+  --green: #44c67f;           /* 2.2:1 - fill only */
+  --gold: #ca9230;            /* 2.7:1 - fill only */
+  --orange: #ff5310;          /* 3.2:1 - fill only */
+  --blue-text: #1d63d0;       /* 5.6:1 */
+  --green-text: #1a7a46;      /* 5.4:1 */
+  --gold-text: #8a5f12;       /* 5.6:1 */
+  --orange-text: #b53a06;     /* 5.9:1 */
+  --blue-tint: #eef4fe;       /* blue-text on tint 5.1:1 */
+  --green-tint: #ecf8f1;      /* green-text on tint 4.9:1 */
+  --gold-tint: #fbf4e6;       /* gold-text on tint 5.2:1 */
+  --orange-tint: #fdf0ee;     /* danger on tint 5.9:1 */
+  /* Gold that works both as a focus ring (3.3:1 on white, meets 3:1 for
+     non-text) and as a fill behind charcoal text (5.4:1). */
+  --gold-ui: #b8842a;
+
+  /* ---- Status ---- */
+  --danger: #b42318;          /* 6.6:1; white text on it 6.6:1 */
+  --danger-hover: #912018;    /* white text 8.7:1 */
+
+  /* ---- Radii ---- */
+  --radius-capsule: 32px;     /* buttons, pills */
+  --radius-panel: 12px;       /* page panels, alerts */
+  --radius-card: 10px;        /* cards, list items */
+  --radius-nav: 6px;          /* nav links */
+  --radius-input: 10px;       /* inputs, selects, textareas */
+
+  /* ---- Sizing / motion ---- */
+  --control-h: 44px;
+  --control-h-small: 32px;
+  --ease: 0.2s ease-out;
+  --edge: 0 0 0 1px var(--chalk-edge) inset;
+
+  /* ---- Legacy aliases (existing CSS keeps working) ---- */
+  --navy: var(--action);      /* used as text + primary bg; charcoal works for both */
+  --navy-dark: var(--action-hover);
+  --cream: var(--secondary);
+  --amber: var(--gold-ui);    /* focus rings + small gold fills */
+  --white: #ffffff;
+
+  --page-bg: var(--canvas);
+  --surface: var(--canvas);
+  --line: var(--chalk-edge);
+  --line-soft: var(--chalk-edge);
+  --border: var(--chalk-edge);    /* was used but never defined */
+  --radius: var(--radius-card);   /* was used but never defined */
+  --muted: var(--text-muted);
+  --hover-bg: var(--chalk);
+  --active-bg: var(--secondary);
+
+  --success-bg: var(--green-tint);
+  --success-text: var(--green-text);
+  --error-bg: var(--orange-tint);
+  --error-text: var(--danger);
+  --info-bg: var(--blue-tint);
+  --info-text: var(--blue-text);
 }
 
 *,
@@ -33,28 +98,41 @@ body,
   margin: 0;
   min-height: 100%;
   background: var(--page-bg);
-  color: var(--navy);
+  color: var(--text);
+}
+
+body,
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-body);
 }
 
 body {
-  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3 {
-  color: var(--navy);
+/* ---- Headings: DM Sans 500, tight tracking ---- */
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  font-weight: var(--heading-weight);
+  letter-spacing: var(--heading-tracking);
+  color: var(--ink);
   line-height: 1.2;
   margin: 0 0 12px;
 }
-h1 { font-size: 28px; font-weight: 800; }
-h2 { font-size: 20px; font-weight: 700; margin-top: 24px; }
-h3 { font-size: 17px; font-weight: 700; }
+h1 { font-size: 34px; }
+h2 { font-size: 22px; margin-top: 32px; }
+h3 { font-size: 18px; }
+h4 { font-size: 16px; }
 
 p { margin: 0 0 12px; }
 
-a { color: var(--navy); }
-a:hover { color: var(--navy-dark); }
+a { color: var(--ink); }
+a:hover { color: var(--action-hover); }
 
 img { max-width: 100%; }
 
@@ -62,18 +140,36 @@ img { max-width: 100%; }
   width: 100%;
   max-width: 1100px;
   margin: 0 auto;
-  padding: 24px 16px;
+  padding: 32px 24px;
 }
 
+/* Page subtitle: the paragraph right under a page title */
+.page-header h1 + p,
+.page-wide > h1 + p {
+  font-size: 17px;
+  color: var(--text);
+}
+
+/* ---- Cards: white, inset edge, no drop shadow ---- */
 .card {
   width: 100%;
   max-width: 560px;
   margin: 24px auto;
   padding: 28px;
   background: var(--surface);
-  border: 1px solid var(--line-soft);
-  border-radius: 16px;
-  color: var(--navy);
+  border: 0;
+  border-radius: var(--radius-panel);
+  box-shadow: var(--edge);
+  color: var(--text);
+}
+
+.list-item {
+  padding: 24px;
+  margin-bottom: 16px;
+  background: var(--surface);
+  border: 0;
+  border-radius: var(--radius-panel);   /* 12px */
+  box-shadow: var(--edge);              /* 0 0 0 1px #f2f0ed inset */
 }
 
 .page-wide {
@@ -81,48 +177,86 @@ img { max-width: 100%; }
   max-width: 1000px;
   margin: 0 auto;
 }
-.page-wide > h1,
-.page-wide > p {
-  color: var(--navy);
-}
-.page-wide > p { color: var(--muted); }
+.page-wide > h1 { color: var(--ink); }
+/* Title directly above a tab row: 16px (more specific than the 4px subtitle rule) */
+.page-wide > h1:has(+ .tabs) { margin-bottom: 16px; }
 
+/* ---- Forms ---- */
 label {
   display: block;
   margin-bottom: 6px;
-  font-weight: 600;
-  color: var(--navy);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
 }
 
 input,
 select,
 textarea {
   width: 100%;
-  padding: 11px 14px;
+  min-height: var(--control-h);
+  padding: 10px 14px;
   font: inherit;
-  color: var(--navy);
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 0;
+  font-size: 16px;
+  color: var(--ink);
+  background: var(--canvas);
+  border: 1px solid var(--field-edge);
+  border-radius: var(--radius-input);
   outline: none;
+  transition: border-color var(--ease), box-shadow var(--ease);
 }
-textarea { resize: vertical; }
+textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+/* Checkboxes and radios keep their native size (the 44px field rules above
+   would otherwise stretch them). */
+input[type='checkbox'],
+input[type='radio'] {
+  width: auto;
+  min-height: 0;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+  accent-color: var(--action);
+}
+input[type='file'] {
+  min-height: 0;
+  padding: 10px;
+  background: var(--chalk);
+}
 
 input::placeholder,
 textarea::placeholder {
-  color: #A3AAB8;
+  color: var(--placeholder);
 }
 
+/* 2px muted-gray ring outside a white gap (4.1:1 against white), so focus
+   stays clearly different from the resting gray border */
 input:focus,
 select:focus,
 textarea:focus {
-  border-color: var(--navy);
-  box-shadow: 0 0 0 3px rgba(22, 40, 76, 0.12);
+  border-color: var(--muted-ui);
+  box-shadow: 0 0 0 2px var(--canvas), 0 0 0 4px var(--muted-ui);
 }
 
 .form-field,
 .field {
   margin-bottom: 16px;
+}
+/* Hint text under a field (FormField renders a plain <small>) */
+.form-field > small:not(.field-error) {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* The primary capsule sits at the bottom of a form, after a little space */
+form > .btn-full:last-child,
+form > .actions:last-child {
+  margin-top: 24px;
 }
 
 .field-error,
@@ -138,27 +272,36 @@ input[aria-invalid='true'],
 .input-error {
   border-color: var(--error-text);
 }
+input[aria-invalid='true']:focus,
+.input-error:focus {
+  box-shadow: 0 0 0 2px var(--canvas), 0 0 0 4px var(--error-text);
+}
 
+/* ---- Buttons: capsules ---- */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 10px 22px;
+  min-height: var(--control-h);   /* 44px; .btn-small = 32px */
+  padding: 0 20px;
   font: inherit;
-  font-weight: 700;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1;
   text-decoration: none;
-  color: var(--white);
-  background: var(--navy);
-  border: 1px solid var(--navy);
-  border-radius: 999px;
+  color: var(--action-text);
+  background: var(--action);
+  border: 1px solid var(--action);
+  border-radius: var(--radius-capsule);
   cursor: pointer;
-  transition: background 0.15s ease;
+  transition: background-color var(--ease), border-color var(--ease), color var(--ease);
 }
 .btn:hover {
-  color: var(--white);
-  background: var(--navy-dark);
-  border-color: var(--navy-dark);
+  color: var(--action-text);
+  background: var(--action-hover);
+  border-color: var(--action-hover);
 }
 .btn:focus-visible {
   outline: 3px solid var(--amber);
@@ -169,71 +312,95 @@ input[aria-invalid='true'],
   cursor: not-allowed;
 }
 
+.btn-small {
+  min-height: var(--control-h-small);
+  padding: 0 14px;
+  font-size: 14px;
+  gap: 6px;
+}
+
 .btn-full {
   width: 100%;
   margin-top: 8px;
 }
 
 .btn-secondary {
-  color: var(--navy);
-  background: var(--surface);
-  border: 1px solid var(--line);
+  color: var(--ink);
+  background: var(--secondary);
+  border-color: var(--secondary);
 }
 .btn-secondary:hover {
-  color: var(--navy);
-  background: var(--hover-bg);
-  border-color: var(--line);
+  color: var(--ink);
+  background: var(--secondary-hover);
+  border-color: var(--secondary-hover);
 }
 
 .btn-danger {
   color: var(--white);
-  background: var(--error-text);
-  border-color: var(--error-text);
+  background: var(--danger);
+  border-color: var(--danger);
 }
 .btn-danger:hover {
-  background: #861515;
-  border-color: #861515;
+  color: var(--white);
+  background: var(--danger-hover);
+  border-color: var(--danger-hover);
 }
 
+/* Destructive secondary action (e.g. Reject): cream capsule, dark red text.
+   #B42318 is 6.0:1 on the cream and 5.8:1 on the hover tint. */
+.btn.btn-danger-outline { color: #B42318; }
+.btn.btn-danger-outline:hover {
+  color: #B42318;
+  background: #FDECEC;
+  border-color: #FDECEC;
+}
+
+/* ---- Alerts: soft tinted panels ---- */
 .alert {
   padding: 12px 16px;
   margin-bottom: 16px;
-  border-radius: 12px;
-  font-size: 14px;
+  border-radius: var(--radius-panel);
+  font-size: 15px;
+  font-weight: 500;
 }
 .alert-success { background: var(--success-bg); color: var(--success-text); }
 .alert-error   { background: var(--error-bg);   color: var(--error-text); }
-.alert-info    { background: var(--info-bg);    color: var(--navy); }
+.alert-info    { background: var(--info-bg);    color: var(--info-text); }
 
+/* ---- Details list ---- */
 .details {
   display: grid;
-  grid-template-columns: 140px 1fr;
-  gap: 8px 16px;
+  grid-template-columns: 160px 1fr;
+  gap: 10px 24px;
   margin: 0 0 20px;
 }
 .details dt {
-  font-weight: 700;
-  color: var(--navy);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);      /* #474645, 9.4:1 */
 }
 .details dd {
   margin: 0;
-  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--ink);       /* #121212 */
   word-break: break-word;
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 8px;
+  gap: 10px 10px;          /* row and column gap, so wrapped buttons never touch */
+  margin-top: 20px;
 }
 
-.list-item {
-  padding: 16px 20px;
-  margin-bottom: 12px;
-  background: var(--surface);
-  border: 1px solid var(--line-soft);
-  border-radius: 16px;
+.forgot-link {
+  margin: -4px 0 0;
+  text-align: right;
+  font-size: 14px;
+  font-weight: 500;
 }
 
 @media (max-width: 480px) {
@@ -242,33 +409,6 @@ input[aria-invalid='true'],
   .details dd { margin-bottom: 10px; }
 }
 
-body,
-button,
-input,
-select,
-textarea {
-  font-family: 'Nunito', 'Segoe UI', system-ui, sans-serif;
-}
-
-body { font-size: 16px; }
-
-h1 { font-size: 32px; font-weight: 900; letter-spacing: -0.3px; }
-h2 { font-size: 22px; font-weight: 800; }
-h3 { font-size: 18px; font-weight: 800; }
-
-label { font-size: 15px; font-weight: 700; }
-input, select, textarea { font-size: 16px; }
-
-.btn { font-size: 16px; font-weight: 800; }
-
-.details dt { font-size: 15px; }
-.details dd { font-size: 15px; }
-
-.alert { font-size: 15px; font-weight: 600; }
-
-.forgot-link {
-  margin: 10px 0 0;
-  text-align: right;
-  font-size: 14px;
-  font-weight: 600;
+@media (prefers-reduced-motion: reduce) {
+  .btn, input, select, textarea { transition: none; }
 }

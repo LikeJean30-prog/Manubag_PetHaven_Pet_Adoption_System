@@ -3,9 +3,12 @@ import { listShelters, decideShelter } from '../../api/adminApi'
 import { readApiError } from '../../utils/errors'
 import { formatDateTime } from '../../utils/dates'
 import StatusBadge from '../../components/StatusBadge'
+import '../../styles/Applications.css'   // shared capsule tab styles
 import '../../styles/ShelterVerification.css'
 
 const TABS = ['PENDING', 'VERIFIED', 'REJECTED']
+// Display labels only; the API values above stay as they are
+const TAB_LABELS = { PENDING: 'Pending', VERIFIED: 'Verified', REJECTED: 'Rejected' }
 
 export default function ShelterVerification() {
   const [status, setStatus] = useState('PENDING')
@@ -57,7 +60,7 @@ export default function ShelterVerification() {
           <button key={tab} type="button" aria-pressed={status === tab}
                   className={status === tab ? 'tab active' : 'tab'}
                   onClick={() => setStatus(tab)}>
-            {tab}
+            {TAB_LABELS[tab]}
           </button>
         ))}
       </div>
@@ -87,7 +90,7 @@ export default function ShelterVerification() {
           {s.verificationStatus === 'PENDING' && rejectingId !== s.shelterId && (
             <div className="actions">
               <button type="button" className="btn" onClick={() => handleVerify(s.shelterId)}>Verify</button>
-              <button type="button" className="btn-secondary"
+              <button type="button" className="btn btn-secondary btn-danger-outline"
                       onClick={() => { setRejectingId(s.shelterId); setReason(''); setReasonError('') }}>
                 Reject
               </button>
@@ -95,15 +98,15 @@ export default function ShelterVerification() {
           )}
 
           {rejectingId === s.shelterId && (
-            <div className="form-field">
+            <div className="form-field reject-form">
               <label htmlFor={`reason-${s.shelterId}`}>Reason for rejection</label>
               <textarea id={`reason-${s.shelterId}`} rows={3} maxLength={500}
                         value={reason} onChange={(e) => setReason(e.target.value)}
                         className={reasonError ? 'input-error' : ''} />
               {reasonError && <span className="field-error">{reasonError}</span>}
               <div className="actions">
-                <button type="button" className="btn" onClick={() => handleReject(s.shelterId)}>Confirm rejection</button>
-                <button type="button" className="btn-secondary" onClick={() => setRejectingId(null)}>Cancel</button>
+                <button type="button" className="btn btn-danger" onClick={() => handleReject(s.shelterId)}>Confirm rejection</button>
+                <button type="button" className="btn btn-secondary" onClick={() => setRejectingId(null)}>Cancel</button>
               </div>
             </div>
           )}

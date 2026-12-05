@@ -66,20 +66,20 @@ return (
             <tbody>
             {apps.map((app) => (
                 <tr key={app.applicationId}>
-                <td>
+                <td data-label="Pet">
                     <span className="table-pet">
                     {app.petPhotoUrl && <img className="pet-thumb" src={app.petPhotoUrl} alt="" />}
                     <span className="pet-name">{app.petName}</span>
                     </span>
                 </td>
-                <td>{app.adopterName}</td>
-                <td>{formatDateTime(app.createdAt)}</td>
-                <td>
+                <td data-label="Adopter">{app.adopterName}</td>
+                <td data-label="Submitted">{formatDateTime(app.createdAt)}</td>
+                <td data-label="Status">
                     <span className={`app-status app-status-${app.status.toLowerCase()}`}>
                     {labelOf(APP_STATUS, app.status)}
                     </span>
                 </td>
-                <td>
+                <td data-label="Actions">
                     <Link to={`/shelter/applications/${app.applicationId}`} className="btn btn-secondary btn-small">
                     Open
                     </Link>

@@ -133,29 +133,29 @@ export default function AdminListings() {
             <tbody>
               {pets.map((pet) => (
                 <tr key={pet.petId}>
-                  <td>
+                  <td data-label="Photo">
                     {pet.primaryPhotoUrl
                       ? <img className="pet-thumb" src={pet.primaryPhotoUrl} alt={pet.name} />
                       : <span className="pet-thumb pet-thumb-empty">No photo</span>}
                   </td>
-                  <td className="pet-name">
+                  <td data-label="Name" className="pet-name">
                     {pet.name}
                     <div className="admin-sub">{labelOf(SPECIES, pet.species)} · {pet.breed}</div>
                   </td>
-                  <td>{pet.shelterName}</td>
-                  <td>
+                  <td data-label="Shelter">{pet.shelterName}</td>
+                  <td data-label="Status">
                     <span className={`pet-status pet-status-${pet.status.toLowerCase()}`}>
                       {labelOf(PET_STATUS, pet.status)}
                     </span>
                   </td>
-                  <td>
+                  <td data-label="Moderation">
                     <span className={`mod-status mod-status-${pet.moderationStatus.toLowerCase()}`}>
                       {labelOf(MODERATION_STATUS, pet.moderationStatus)}
                     </span>
                     {pet.suspensionReason && <div className="admin-sub">{pet.suspensionReason}</div>}
                   </td>
-                  <td>{formatDateTime(pet.createdAt)}</td>
-                  <td className="admin-actions">
+                  <td data-label="Created">{formatDateTime(pet.createdAt)}</td>
+                  <td data-label="Actions" className="admin-actions">
                     {pet.moderationStatus === 'ACTIVE' && suspendingId !== pet.petId && (
                       <button type="button" className="btn btn-danger btn-small" onClick={() => startSuspend(pet)}>
                         Suspend
@@ -212,15 +212,15 @@ export default function AdminListings() {
             <tbody>
               {log.map((a) => (
                 <tr key={a.actionId}>
-                  <td>{formatDateTime(a.createdAt)}</td>
-                  <td>{a.adminName}</td>
-                  <td>{a.petName} <div className="admin-sub">{a.shelterName}</div></td>
-                  <td>
+                  <td data-label="When">{formatDateTime(a.createdAt)}</td>
+                  <td data-label="Administrator">{a.adminName}</td>
+                  <td data-label="Listing">{a.petName} <div className="admin-sub">{a.shelterName}</div></td>
+                  <td data-label="Action">
                     <span className={`mod-status mod-status-${a.action === 'SUSPEND' ? 'suspended' : 'active'}`}>
                       {a.action === 'SUSPEND' ? 'Suspended' : 'Reinstated'}
                     </span>
                   </td>
-                  <td>{a.reason || '—'}</td>
+                  <td data-label="Reason">{a.reason || '—'}</td>
                 </tr>
               ))}
             </tbody>

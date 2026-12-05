@@ -111,12 +111,12 @@ export default function PetHealth() {
             <tbody>
               {pet.healthRecords.map((record) => (
                 <tr key={record.recordId}>
-                  <td><span className="record-type">{labelOf(RECORD_TYPE, record.recordType)}</span></td>
-                  <td className="pet-name">{record.title}</td>
-                  <td>{formatDate(record.dateAdministered)}</td>
-                  <td>{formatDate(record.nextDueDate)}</td>
-                  <td className="record-notes">{record.notes || '—'}</td>
-                  <td>
+                  <td data-label="Type"><span className="record-type">{labelOf(RECORD_TYPE, record.recordType)}</span></td>
+                  <td data-label="Title" className="pet-name">{record.title}</td>
+                  <td data-label="Date administered">{formatDate(record.dateAdministered)}</td>
+                  <td data-label="Next due">{formatDate(record.nextDueDate)}</td>
+                  <td data-label="Notes" className="record-notes">{record.notes || '—'}</td>
+                  <td data-label="Actions">
                     <button type="button" className="btn btn-danger btn-small"
                       onClick={() => handleDelete(record)} disabled={busy}>
                       Delete

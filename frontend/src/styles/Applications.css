@@ -6,9 +6,10 @@ align-items: center;
 gap: 14px;
 margin: 12px 0 20px;
 padding: 12px;
-background: #F7F8FA;
-border: 1px solid #ECEEF2;
-border-radius: 14px;
+background: var(--chalk);
+border: 0;
+border-radius: var(--radius-panel);
+box-shadow: var(--edge);
 }
 .apply-pet img {
 width: 72px;
@@ -18,14 +19,14 @@ object-fit: cover;
 flex-shrink: 0;
 }
 .apply-pet div { display: flex; flex-direction: column; gap: 2px; }
-.apply-pet strong { font-size: 17px; color: var(--navy); }
+.apply-pet strong { font-size: 17px; font-weight: 500; color: var(--ink); }
 .apply-pet span { font-size: 14px; color: var(--muted, #5B6477); }
 
 .checkbox-field label {
 display: flex;
 align-items: flex-start;
 gap: 10px;
-font-weight: 600;
+font-weight: 500;
 cursor: pointer;
 }
 .checkbox-field input[type='checkbox'] {
@@ -33,25 +34,27 @@ width: 18px;
 height: 18px;
 margin-top: 2px;
 flex-shrink: 0;
-accent-color: var(--navy);
+accent-color: var(--action);
 }
 
 .pet-info .btn-full { margin: 16px 0 4px; }
 .apply-login .hint { text-align: center; }
 
+/* Status pills (text 4.9:1+ on each tint) */
 .app-status {
 display: inline-block;
-padding: 4px 12px;
+padding: 2px 10px;
 border-radius: 999px;
-font-size: 13px;
-font-weight: 800;
+font-size: 12px;
+font-weight: 500;
+line-height: 1.6;
 white-space: nowrap;
 }
-.app-status-submitted    { background: #EEF1F6; color: var(--navy); }
-.app-status-under_review { background: #FFF4DE; color: #8A5A00; }
-.app-status-approved     { background: #E8F6EC; color: #1E6B36; }
-.app-status-rejected     { background: #FDECEC; color: #A61B1B; }
-.app-status-withdrawn    { background: #F1F1F1; color: #5B6477; }
+.app-status-submitted    { background: var(--gold-tint);   color: var(--gold-text); }
+.app-status-under_review { background: var(--blue-tint);   color: var(--blue-text); }
+.app-status-approved     { background: var(--green-tint);  color: var(--green-text); }
+.app-status-rejected     { background: var(--orange-tint); color: var(--orange-text); }
+.app-status-withdrawn    { background: var(--chalk-edge);  color: var(--text); }
 
 .app-list { display: flex; flex-direction: column; gap: 12px; }
 
@@ -60,9 +63,10 @@ display: flex;
 align-items: center;
 gap: 16px;
 padding: 14px 16px;
-background: #fff;
-border: 1px solid #ECEEF2;
-border-radius: 16px;
+background: var(--canvas);
+border: 0;
+border-radius: var(--radius-panel);
+box-shadow: var(--edge);
 }
 .app-photo {
 width: 72px;
@@ -70,10 +74,12 @@ height: 72px;
 flex-shrink: 0;
 border-radius: 12px;
 object-fit: cover;
-background: #F1F3F8;
+background: var(--chalk);
 }
-.app-main { flex: 1; min-width: 0; }
-.app-main h2 { margin: 0 0 4px; font-size: 18px; }
+/* Scoped to .app-item: the layout's <main class="app-main"> shares this name,
+   so the unscoped rule was resizing every h2 on signed-in pages. */
+.app-item .app-main { flex: 1; min-width: 0; }
+.app-item .app-main h2 { margin: 0 0 4px; font-size: 18px; }
 .app-meta { margin: 0; font-size: 14px; color: var(--muted, #5B6477); }
 .app-remarks { margin: 6px 0 0; font-size: 14px; }
 .app-side {
@@ -87,21 +93,31 @@ gap: 8px;
 display: flex;
 flex-wrap: wrap;
 gap: 8px;
-margin-bottom: 16px;
+margin-bottom: 24px;
 }
 .tab {
-padding: 8px 16px;
-border: 1px solid #E3E6EE;
-border-radius: 999px;
-background: #fff;
-color: var(--navy);
+display: inline-flex;
+align-items: center;
+min-height: 36px;
+padding: 0 16px;
+border: 0;
+border-radius: var(--radius-capsule);
+background: var(--secondary);
+color: var(--ink);
 font: inherit;
+font-family: var(--font-body);
 font-size: 14px;
-font-weight: 700;
+font-weight: 500;
+line-height: 1;
 cursor: pointer;
+transition: background-color var(--ease), color var(--ease);
 }
-.tab:hover { background: #F4F6F9; }
-.tab.is-active { background: var(--navy); border-color: var(--navy); color: #fff; }
+.tab:hover { background: var(--secondary-hover); }
+/* .active is used by ShelterVerification.jsx, .is-active elsewhere */
+.tab.is-active,
+.tab.active,
+.tab.is-active:hover,
+.tab.active:hover { background: var(--action); color: var(--action-text); }
 .tab:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
 
 .table-pet { display: flex; align-items: center; gap: 10px; }
@@ -114,9 +130,10 @@ margin-bottom: 16px;
 }
 .review-box {
 padding: 18px 20px;
-background: #fff;
-border: 1px solid #ECEEF2;
-border-radius: 16px;
+background: var(--chalk);
+border: 0;
+border-radius: var(--radius-panel);
+box-shadow: var(--edge);
 }
 .review-box h2 { margin-top: 0; font-size: 18px; }
 .review-box h2 + * { margin-top: 0; }
@@ -125,14 +142,14 @@ border-radius: 16px;
 .answers dt {
 margin-top: 12px;
 font-size: 13px;
-font-weight: 800;
+font-weight: 500;
 color: var(--muted, #5B6477);
 }
 .answers dt:first-child { margin-top: 0; }
 .answers dd {
 margin: 2px 0 0;
 white-space: pre-line;
-color: var(--navy);
+color: var(--text);
 }
 
 .decision-box textarea { min-height: 80px; }

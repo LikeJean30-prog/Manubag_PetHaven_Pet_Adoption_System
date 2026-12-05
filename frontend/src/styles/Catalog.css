@@ -1,12 +1,13 @@
 .catalog-filters {
 display: grid;
-grid-template-columns: 2fr repeat(5, 1fr);
+grid-template-columns: 2fr 1fr 1fr;   /* 2 rows of 3: no truncated fields */
 gap: 10px;
 padding: 16px;
-margin-bottom: 12px;
-background: #fff;
-border: 1px solid #ECEEF2;
-border-radius: 16px;
+margin-bottom: 20px;
+background: var(--chalk);
+border: 0;
+border-radius: var(--radius-panel);
+box-shadow: var(--edge);
 }
 .catalog-filters input,
 .catalog-filters select { margin: 0; }
@@ -24,50 +25,59 @@ justify-content: space-between;
 gap: 10px;
 margin: 8px 0 16px;
 color: var(--muted, #5B6477);
-font-weight: 600;
+font-weight: 500;
 }
 .sort-label {
 display: flex;
 align-items: center;
 gap: 8px;
 margin: 0;
-font-weight: 600;
+font-weight: 500;
 }
 .sort-label select { width: auto; }
 
 .pet-cards {
 display: grid;
-grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-gap: 18px;
+grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+gap: 20px;
 }
 .pet-cards.is-loading { opacity: 0.5; }
 
 .pet-card {
+position: relative;
 display: block;
 overflow: hidden;
-background: #fff;
-border: 1px solid #ECEEF2;
-border-radius: 16px;
-color: var(--navy);
+background: var(--canvas);
+border: 0;
+border-radius: var(--radius-panel);
+color: var(--ink);
 text-decoration: none;
-transition: box-shadow 0.15s ease, transform 0.15s ease;
+transition: transform var(--ease);
 }
-.pet-card:hover {
-box-shadow: 0 8px 20px rgba(22, 40, 76, 0.12);
-transform: translateY(-2px);
+/* Inset edge drawn above the photo so it stays visible around the image. */
+.pet-card::after {
+content: '';
+position: absolute;
+inset: 0;
+border-radius: inherit;
+box-shadow: var(--edge);
+pointer-events: none;
+transition: box-shadow var(--ease);
 }
+.pet-card:hover { transform: translateY(-1px); }
+.pet-card:hover::after { box-shadow: 0 0 0 1px #e6e2dc inset; }
 .pet-card:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
 .pet-card img {
 display: block;
 width: 100%;
 aspect-ratio: 4 / 3;
 object-fit: cover;
-background: #F1F3F8;
+background: var(--chalk);
 }
 .pet-card-body { padding: 14px 16px 16px; }
 .pet-card-body h2 { margin: 0 0 4px; font-size: 19px; }
 .pet-card-meta { margin: 0 0 2px; font-size: 14px; color: var(--muted, #5B6477); }
-.pet-card-shelter { margin: 8px 0 0; font-size: 13px; font-weight: 700; color: var(--navy); }
+.pet-card-shelter { margin: 8px 0 0; font-size: 13px; font-weight: 500; color: var(--text); }
 
 .pagination {
 display: flex;
@@ -75,25 +85,42 @@ align-items: center;
 justify-content: center;
 gap: 14px;
 margin: 24px 0;
-font-weight: 700;
+font-weight: 500;
 }
 
-.back-link { margin-bottom: 12px; font-weight: 700; }
 
 .pet-detail-grid {
 display: grid;
 grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-gap: 28px;
+gap: 40px;
 align-items: start;
 }
+
+/* Gallery sits on a chalk panel */
+.pet-gallery {
+padding: 12px;
+background: var(--chalk);
+border-radius: var(--radius-panel);
+box-shadow: var(--edge);
+}
+
+/* Small colored label above a heading (sentence case) */
+.eyebrow {
+margin: 0 0 6px;
+font-size: 14px;
+font-weight: 500;
+letter-spacing: 0;
+color: var(--muted);
+}
+.eyebrow-green { color: var(--green-text); }   /* 5.4:1 on white */
 
 .pet-gallery-main {
 display: block;
 width: 100%;
 aspect-ratio: 4 / 3;
 object-fit: cover;
-border-radius: 16px;
-background: #F1F3F8;
+border-radius: var(--radius-card);
+background: var(--chalk-edge);
 }
 .pet-gallery-thumbs {
 display: flex;
@@ -107,36 +134,39 @@ overflow: hidden;
 width: 76px;
 height: 76px;
 border: 2px solid transparent;
-border-radius: 12px;
+border-radius: var(--radius-card);
 background: none;
 cursor: pointer;
 }
 .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .thumb.is-active { border-color: var(--amber); }
-.thumb:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+.thumb:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 
 .pet-info h1 { margin-bottom: 4px; }
-.pet-info-sub { color: var(--muted, #5B6477); font-weight: 600; margin-bottom: 16px; }
+.pet-info .details { margin-top: 20px; }
+.pet-info-sub { color: var(--muted, #5B6477); font-weight: 500; margin-bottom: 16px; }
 .pet-description { white-space: pre-line; }
 
 .shelter-box {
 margin-top: 20px;
 padding: 16px 18px;
-background: #fff;
-border: 1px solid #ECEEF2;
-border-radius: 16px;
+background: var(--chalk);
+border: 0;
+border-radius: var(--radius-panel);
+box-shadow: var(--edge);
 }
 .shelter-box h2 { margin-top: 0; font-size: 18px; }
 .shelter-box p { margin: 0 0 4px; }
-.shelter-name { font-weight: 800; }
+.shelter-name { font-weight: 600; color: var(--ink); }
 .shelter-type {
 display: inline-block;
 margin-left: 8px;
 padding: 2px 8px;
 border-radius: 999px;
-background: #EEF1F6;
+background: var(--secondary);
+color: var(--text);
 font-size: 12px;
-font-weight: 700;
+font-weight: 500;
 vertical-align: middle;
 }
 
@@ -144,6 +174,9 @@ vertical-align: middle;
 .catalog-filters { grid-template-columns: 1fr 1fr; }
 .filter-keyword { grid-column: 1 / -1; }
 .pet-detail-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+.catalog-filters { grid-template-columns: 1fr; }
 }
 
 /* Health records on pet detail (FR-013) */
@@ -162,9 +195,10 @@ vertical-align: middle;
 }
 
 .health-list li {
-  background: #fff;
-  border: 1px solid #E5E7EB;
-  border-radius: 12px;
+  background: var(--chalk);
+  border: 0;
+  box-shadow: var(--edge);
+  border-radius: var(--radius-panel);
   padding: 12px 14px;
 }
 
@@ -177,17 +211,17 @@ vertical-align: middle;
 
 .record-type {
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 500;
   padding: 2px 10px;
   border-radius: 999px;
-  background: #E8EEF9;
-  color: #1E2A4A;
+  background: var(--blue-tint);
+  color: var(--blue-text);
 }
 
 .health-meta {
   margin: 6px 0 0;
   font-size: 0.85rem;
-  color: #6B7280;
+  color: var(--muted);
 }
 
 .health-notes {

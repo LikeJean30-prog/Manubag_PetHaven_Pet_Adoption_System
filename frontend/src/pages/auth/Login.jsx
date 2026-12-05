@@ -56,12 +56,12 @@ export default function Login() {
       <form onSubmit={handleSubmit} noValidate>
         <FormField id="email" label="Email" type="email" autoComplete="email" value={form.email} onChange={update} error={errors.email} />
         <FormField id="password" label="Password" type="password" autoComplete="current-password" value={form.password} onChange={update} error={errors.password} />
-        <button type="submit" className="btn btn-full" disabled={submitting}>
-          {submitting ? 'Logging in…' : 'Log in'}
-        </button>
         <p className="forgot-link">
             <Link to="/forgot-password">Forgot password?</Link>
         </p>
+        <button type="submit" className="btn btn-full" disabled={submitting}>
+          {submitting ? 'Logging in…' : 'Log in'}
+        </button>
       </form>
 
       <p>New to PetHaven? <Link to="/register">Create an account</Link></p>

@@ -1,0 +1,47 @@
+/* PetHaven logo (mark + wordmark).
+   Contrast: "Pet" #121212 18.7:1; "Haven" #C2410C 5.2:1 on white, 4.8:1 on the
+   sidebar #F7F7F6; tagline #6B6B6A 5.3:1 on white, 5.0:1 on the sidebar
+   (#7E7E7D would be only 4.1:1 / 3.8:1). */
+.logo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 8px;
+  color: inherit;
+  text-decoration: none;
+}
+.logo-link:focus-visible {
+  outline: 2px solid #7E7E7D;
+  outline-offset: 3px;
+}
+
+.logo-mark {
+  display: block;
+  flex-shrink: 0;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.1;
+}
+
+.logo-word {
+  font-family: 'DM Sans', 'Inter', system-ui, sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.logo-pet   { color: #121212; }
+.logo-haven { color: #C2410C; }
+
+.logo-tagline {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: #6B6B6A;
+  white-space: nowrap;
+}

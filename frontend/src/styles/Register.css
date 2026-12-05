@@ -6,31 +6,32 @@ display: grid;
 grid-template-columns: 1fr 1fr;
 gap: 12px;
 }
-.role-options legend { font-weight: 700; margin-bottom: 8px; padding: 0; }
+.role-options legend { font-size: 14px; font-weight: 500; color: var(--ink); margin-bottom: 8px; padding: 0; }
 .role-option {
 position: relative;
 display: flex;
 flex-direction: column;
 gap: 4px;
 padding: 14px;
-border: 2px solid var(--border);
-border-radius: var(--radius);
+border: 2px solid var(--chalk-edge);
+border-radius: var(--radius-card);
+background: var(--canvas);
 cursor: pointer;
+transition: border-color var(--ease), background-color var(--ease);
 }
+.role-option:hover { background: var(--chalk); }
 .role-option input { position: absolute; opacity: 0; }        /* hidden, still keyboard-usable */
 .role-option:focus-within { outline: 3px solid var(--amber); outline-offset: 2px; }
-.role-option.selected { border-color: var(--amber); background: var(--amber); }
-.role-option.selected span { color: var(--navy); }      /* (NFR-016) */
-.role-option span { font-size: 14px; color: #4A5670; }
-.note { font-size: 14px; color: #4A5670; }
+/* Selected: cream fill + charcoal edge (edge 16:1, text 4.8:1+ on cream) instead of a solid gold block */
+.role-option.selected { border-color: var(--action); background: var(--secondary); }
+.role-option.selected span { color: var(--text); }      /* (NFR-016) */
+.role-option span { font-size: 14px; color: var(--text); }
+.note { font-size: 14px; color: var(--muted); }
 
 @media (max-width: 420px) {
 .role-options { grid-template-columns: 1fr; }
 }
 
-/* First name + last name on one row */
-.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+/* Forms are single column: paired fields (first/last name etc.) stack */
+.form-row { display: grid; grid-template-columns: 1fr; gap: 0; }
 .form-row .form-field { min-width: 0; }
-@media (max-width: 480px) {
-  .form-row { grid-template-columns: 1fr; }      /* stacks on phones (NFR-014) */
-}

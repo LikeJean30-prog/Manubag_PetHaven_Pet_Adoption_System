@@ -1,0 +1,28 @@
+/* Icon-only back button (components/BackButton.jsx) */
+.back-btn {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin: 0 0 20px;
+  padding: 0;
+  background: #FFFFFF;
+  border: 1px solid #ECEBE8;
+  border-radius: 50%;
+  color: #121212;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease-out, transform 0.15s ease-out;
+}
+.back-btn:hover { background: #F7F7F6; }
+.back-btn:active { transform: scale(0.96); }
+.back-btn:focus-visible {
+  outline: 2px solid #7E7E7D;
+  outline-offset: 2px;
+}
+.back-btn svg { display: block; }
+
+@media (prefers-reduced-motion: reduce) {
+  .back-btn { transition: none; }
+  .back-btn:active { transform: none; }
+}

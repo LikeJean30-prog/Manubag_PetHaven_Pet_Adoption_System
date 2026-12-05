@@ -4,62 +4,125 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 16px;
+  margin-bottom: 24px;
 }
 .page-header h1 { margin-bottom: 4px; }
 .page-header p { margin: 0; color: var(--muted, #5B6477); }
+.page-header h1 + p { font-size: 17px; color: var(--text); }
 
 .table-wrap {
   overflow-x: auto;
-  background: #fff;
-  border: 1px solid #ECEEF2;
-  border-radius: 16px;
+  background: var(--canvas);
+  border: 0;
+  border-radius: var(--radius-panel);
+  box-shadow: var(--edge);
 }
 
 .pet-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 15px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--text);
 }
 .pet-table th,
 .pet-table td {
   padding: 12px 16px;
   text-align: left;
-  border-bottom: 1px solid #ECEEF2;
+  border-bottom: 1px solid var(--chalk-edge);
   white-space: nowrap;
 }
 .pet-table th {
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 500;
   color: var(--muted, #5B6477);
-  background: #F7F8FA;
+  background: var(--canvas);
 }
 .pet-table tbody tr:last-child td { border-bottom: none; }
-.pet-table tbody tr:hover { background: #F9FAFC; }
-.pet-name { font-weight: 800; color: var(--navy); }
+/* Headers stay on one line; cells wrap so long names, reasons and the
+   suspend form never push the table past its container */
+.pet-table td { white-space: normal; }
+.pet-table td[data-label='Photo'],
+.pet-table td[data-label='Status'] { white-space: nowrap; }
+/* Long text and action cells wrap instead of widening the table */
+.pet-table td[data-label='Actions'],
+.pet-table td[data-label='Notes'],
+.pet-table td[data-label='Reason'],
+.pet-table .record-notes { white-space: normal; }
+.pet-table td[data-label='Actions'] { min-width: 180px; }
+.pet-table td[data-label='Actions'] > .btn { margin: 2px 6px 2px 0; }
 
+/* Narrow tables (phone, or tablet with the sidebar) become stacked rows.
+   A container query, so it reacts to the table's own width. */
+.table-wrap { container-type: inline-size; }
+@container (max-width: 760px) {
+  .pet-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .pet-table,
+  .pet-table tbody,
+  .pet-table tr { display: block; width: 100%; }
+  .pet-table tr {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--chalk-edge);
+  }
+  .pet-table tbody tr:last-child { border-bottom: none; }
+  .pet-table td,
+  .pet-table tbody tr:last-child td {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 5px 0;
+    border: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .pet-table td[data-label]::before {
+    content: attr(data-label);
+    flex: 0 0 96px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .pet-table td[data-label='Actions'] {
+    flex-wrap: wrap;
+    gap: 8px;
+    min-width: 0;
+    padding-top: 10px;
+  }
+  .pet-table td[data-label='Actions']::before { display: none; }
+  .pet-table td[data-label='Actions'] > .btn { margin: 0; }
+}
+.pet-table tbody tr { transition: background-color var(--ease); }
+.pet-table tbody tr:hover { background: var(--chalk); }
+.pet-name { font-weight: 500; color: var(--ink); }
+
+/* Status pills: green = available, gray = adopted/archived (text 4.9:1+ on tint) */
 .pet-status {
   display: inline-block;
-  padding: 3px 10px;
+  padding: 2px 10px;
   border-radius: 999px;
-  font-size: 13px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.6;
+  white-space: nowrap;
 }
-.pet-status-available { background: #E8F6EC; color: #1E6B36; }
-.pet-status-adopted   { background: #EEF1F6; color: var(--navy); }
-.pet-status-archived  { background: #F1F1F1; color: #5B6477; }
-
-.btn-small {
-  padding: 6px 14px;
-  font-size: 14px;
-}
+.pet-status-available { background: var(--green-tint); color: var(--green-text); }
+.pet-status-adopted   { background: var(--chalk-edge); color: var(--text); }
+.pet-status-archived  { background: var(--chalk-edge); color: var(--text); }
+/* .btn-small now lives in theme.css */
 
 .empty-state {
   padding: 40px 20px;
   text-align: center;
-  background: #fff;
-  border: 1px dashed #D5DAE3;
-  border-radius: 16px;
+  background: var(--chalk);
+  border: 1px dashed #e6e2dc;
+  border-radius: var(--radius-panel);
 }
 
 .pet-form-card { max-width: 720px; }
@@ -83,9 +146,10 @@
   position: relative;
   margin: 0;
   overflow: hidden;
-  background: #fff;
-  border: 1px solid #ECEEF2;
-  border-radius: 16px;
+  background: var(--canvas);
+  /* Real border (not inset shadow) so the primary/preview states can change it. */
+  border: 1px solid var(--chalk-edge);
+  border-radius: var(--radius-panel);
 }
 .photo-card.is-primary { border: 2px solid var(--amber); }
 .photo-card.is-preview { border-style: dashed; }
@@ -95,7 +159,7 @@
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  background: #F1F3F8;
+  background: var(--chalk);
 }
 
 .photo-badge {
@@ -105,9 +169,9 @@
   padding: 3px 10px;
   border-radius: 999px;
   background: var(--amber);
-  color: var(--navy);
+  color: var(--ink);       /* 5.7:1 on gold */
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .photo-actions {
@@ -131,9 +195,9 @@
 .upload-box {
   margin-top: 24px;
   padding: 20px;
-  background: #fff;
-  border: 1px dashed #D5DAE3;
-  border-radius: 16px;
+  background: var(--chalk);
+  border: 1px dashed #e6e2dc;
+  border-radius: var(--radius-panel);
 }
 .upload-box h2 { margin-top: 0; }
 
@@ -143,18 +207,18 @@
   border-radius: 10px;
   object-fit: cover;
   display: block;
-  background: #F1F3F8;
+  background: var(--chalk);
 }
 .pet-thumb-empty {
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 11px;
-  font-weight: 700;
-  color: #A61B1B;
-  background: #FDECEC;
+  font-weight: 500;
+  color: var(--orange-text);
+  background: var(--orange-tint);
 }
 
 
 /* FR-057: shelter sees when an administrator suspended a listing */
-.pet-suspended { display: inline-block; margin-left: 6px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #FDECEC; color: #B42318; }
+.pet-suspended { display: inline-block; margin-left: 6px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 500; line-height: 1.6; background: var(--orange-tint); color: var(--orange-text); }
