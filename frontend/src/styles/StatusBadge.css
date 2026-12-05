@@ -1,5 +1,5 @@
 /* Text label plus color, so status never relies on color alone (NFR-018) */
-.badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; }
-.badge-pending  { background: #FFE7BF; color: #6B4400; }
-.badge-verified { background: #DDF2E3; color: #1E6B3A; }
-.badge-rejected { background: #FBE0DE; color: #B42318; }
+.badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 500; line-height: 1.6; white-space: nowrap; }
+.badge-pending  { background: var(--gold-tint);   color: var(--gold-text); }   /* 5.2:1 */
+.badge-verified { background: var(--green-tint);  color: var(--green-text); }  /* 4.9:1 */
+.badge-rejected { background: var(--orange-tint); color: var(--orange-text); } /* 5.3:1 */

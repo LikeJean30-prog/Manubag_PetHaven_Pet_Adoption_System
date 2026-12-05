@@ -123,18 +123,18 @@ export default function MyPets() {
                 <tbody>
                   {shown.map((pet) => (
                     <tr key={pet.petId}>
-                      <td>
+                      <td data-label="Photo">
                         {pet.primaryPhotoUrl ? (
                           <img className="pet-thumb" src={pet.primaryPhotoUrl} alt={pet.name} />
                         ) : (
                           <span className="pet-thumb pet-thumb-empty">No photo</span>
                         )}
                       </td>
-                      <td className="pet-name">{pet.name}</td>
-                      <td>{labelOf(SPECIES, pet.species)}</td>
-                      <td>{pet.breed}</td>
-                      <td>{formatAge(pet.ageMonths)}</td>
-                      <td>
+                      <td data-label="Name" className="pet-name">{pet.name}</td>
+                      <td data-label="Species">{labelOf(SPECIES, pet.species)}</td>
+                      <td data-label="Breed">{pet.breed}</td>
+                      <td data-label="Age">{formatAge(pet.ageMonths)}</td>
+                      <td data-label="Status">
                         <span className={`pet-status pet-status-${pet.status.toLowerCase()}`}>
                           {labelOf(PET_STATUS, pet.status)}
                         </span>
@@ -142,8 +142,8 @@ export default function MyPets() {
                           <span className="pet-suspended">Suspended by admin</span>
                         )}
                       </td>
-                      <td>{formatDateTime(pet.createdAt)}</td>
-                      <td className="row-actions">
+                      <td data-label="Created">{formatDateTime(pet.createdAt)}</td>
+                      <td data-label="Actions" className="row-actions">
                         <Link to={`/shelter/pets/${pet.petId}/photos`} className="btn btn-secondary btn-small">
                           Photos ({pet.photos.length})
                         </Link>

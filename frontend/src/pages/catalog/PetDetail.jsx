@@ -4,6 +4,7 @@ import { getPetDetail } from '../../api/catalogApi'
 import { getRole, isLoggedIn } from '../../utils/auth'
 import { SPECIES, SEX, SIZE, VACCINATION, RECORD_TYPE, labelOf, formatAge, formatDate } from '../../utils/petLabels'
 import FavoriteButton from '../../components/FavoriteButton'
+import BackButton from '../../components/BackButton'
 import { getFavoriteIds } from '../../api/favoriteApi'
 import '../../styles/Catalog.css'
 import '../../styles/Favorites.css'
@@ -54,7 +55,7 @@ const current = photos[active] || photos[0]
 
 return (
     <div className="page-wide pet-detail">
-    <p className="back-link"><Link to="/pets">← Back to Find a pet</Link></p>
+    <BackButton fallback="/pets" label="Back to Find a pet" />
 
     <div className="pet-detail-grid">
         <section className="pet-gallery" aria-label="Photos">
@@ -75,6 +76,7 @@ return (
         </section>
 
         <section className="pet-info">
+        {pet.status === 'AVAILABLE' && <p className="eyebrow eyebrow-green">Available for adoption</p>}
         <h1>{pet.name}</h1>
         <p className="pet-info-sub">{labelOf(SPECIES, pet.species)} · {pet.breed}</p>
 

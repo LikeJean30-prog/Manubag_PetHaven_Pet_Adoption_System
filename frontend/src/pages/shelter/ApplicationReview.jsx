@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { decideApplication, getShelterApplication } from '../../api/applicationApi'
 import { APP_STATUS, HOUSING, PET_STATUS, labelOf } from '../../utils/petLabels'
 import { formatDateTime } from '../../utils/dates'
+import BackButton from '../../components/BackButton'
 import '../../styles/Applications.css'
 
 export default function ApplicationReview() {
@@ -63,7 +64,7 @@ const open = app.status === 'SUBMITTED' || app.status === 'UNDER_REVIEW'
 
 return (
     <div className="page-wide">
-    <p className="back-link"><Link to="/shelter/applications">← Back to Applications</Link></p>
+    <BackButton fallback="/shelter/applications" label="Back to Applications" />
 
     <div className="page-header">
         <div>

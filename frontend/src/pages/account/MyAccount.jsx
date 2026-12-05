@@ -68,11 +68,10 @@ export default function MyAccount() {
       <div className="actions">
         <Link to="/account/edit" className="btn">Edit profile</Link>
         <Link to="/account/password" className="btn btn-secondary">Change password</Link>
+        {role === 'ADMIN' && (
+          <Link to="/admin/shelters" className="btn btn-secondary">Review shelter registrations</Link>
+        )}
       </div>
-
-      {role === 'ADMIN' && (
-        <p><Link to="/admin/shelters" className="btn">Review shelter registrations</Link></p>
-      )}
     </div>
   )
 }
