@@ -1,7 +1,9 @@
 package com.pethaven.backend.service;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.pethaven.backend.config.OutboundHttp;
 import com.pethaven.backend.exception.BusinessRuleException;
+import com.pethaven.backend.exception.ExternalServiceException;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.List;
@@ -14,7 +16,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
-import org.springframework.web.server.ResponseStatusException;
 
 // FR-040: turns a shelter address into latitude and longitude with OpenStreetMap Nominatim
 @Service
@@ -29,10 +30,13 @@ public class GeocodingService {
     private final RestClient restClient;
 
     public GeocodingService(@Value("${app.geocoding.url}") String baseUrl,
-                            @Value("${app.geocoding.user-agent}") String userAgent) {
+                            @Value("${app.geocoding.user-agent}") String userAgent,
+                            @Value("${app.geocoding.connect-timeout-ms:5000}") long connectTimeoutMs,
+                            @Value("${app.geocoding.read-timeout-ms:8000}") long readTimeoutMs) {
         // Nominatim's usage policy asks every app to identify itself with a User-Agent
         this.restClient = RestClient.builder()
                 .baseUrl(baseUrl)
+                .requestFactory(OutboundHttp.requestFactory(connectTimeoutMs, readTimeoutMs))   // hardening
                 .defaultHeader(HttpHeaders.USER_AGENT, userAgent)
                 .build();
     }
@@ -53,8 +57,9 @@ public class GeocodingService {
                     .retrieve()
                     .body(new ParameterizedTypeReference<List<Place>>() { });
         } catch (RestClientException e) {
-            log.error("Geocoding request failed: {}", e.getMessage());          // NFR-021
-            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, UNAVAILABLE);
+            // covers timeouts, connection refused and 4xx/5xx answers from Nominatim
+            log.error("Geocoding request failed for Nominatim: {}", e.getMessage());          // NFR-021
+            throw new ExternalServiceException(HttpStatus.SERVICE_UNAVAILABLE, UNAVAILABLE);
         }
 
         if (places == null || places.isEmpty()) {
@@ -71,7 +76,7 @@ public class GeocodingService {
                     new BigDecimal(best.lon()).setScale(6, RoundingMode.HALF_UP));
         } catch (NumberFormatException e) {
             log.error("Geocoding returned bad coordinates: {}, {}", best.lat(), best.lon());
-            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, UNAVAILABLE);
+            throw new ExternalServiceException(HttpStatus.SERVICE_UNAVAILABLE, UNAVAILABLE);
         }
     }
 

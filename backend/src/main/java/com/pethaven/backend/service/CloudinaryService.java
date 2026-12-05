@@ -19,7 +19,8 @@ import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
-import org.springframework.web.server.ResponseStatusException;
+import com.pethaven.backend.config.OutboundHttp;
+import com.pethaven.backend.exception.ExternalServiceException;
 
 @Service
 public class CloudinaryService {
@@ -27,7 +28,7 @@ public class CloudinaryService {
     private static final Logger log = LoggerFactory.getLogger(CloudinaryService.class);
     private static final String API = "https://api.cloudinary.com/v1_1/{cloud}/image/";
 
-    private final RestClient restClient = RestClient.create();
+    private final RestClient restClient;
     private final String cloudName;
     private final String apiKey;
     private final String apiSecret;
@@ -38,7 +39,13 @@ public class CloudinaryService {
     public CloudinaryService(@Value("${app.cloudinary.cloud-name}") String cloudName,
                              @Value("${app.cloudinary.api-key}") String apiKey,
                              @Value("${app.cloudinary.api-secret}") String apiSecret,
-                             @Value("${app.cloudinary.folder}") String folder) {
+                             @Value("${app.cloudinary.folder}") String folder,
+                             @Value("${app.cloudinary.connect-timeout-ms:5000}") long connectTimeoutMs,
+                             @Value("${app.cloudinary.read-timeout-ms:30000}") long readTimeoutMs) {
+        // hardening: photo uploads give up after the read timeout instead of hanging
+        this.restClient = RestClient.builder()
+                .requestFactory(OutboundHttp.requestFactory(connectTimeoutMs, readTimeoutMs))
+                .build();
         this.cloudName = cloudName;
         this.apiKey = apiKey;
         this.apiSecret = apiSecret;
@@ -70,8 +77,9 @@ public class CloudinaryService {
                     .body(Map.class);
             return new UploadResult((String) result.get("secure_url"), (String) result.get("public_id"));
         } catch (RestClientException e) {
-            log.error("Cloudinary upload failed: {}", e.getMessage());
-            throw new ResponseStatusException(HttpStatus.BAD_GATEWAY, "Photo upload failed. Please try again.");
+            log.error("Cloudinary upload failed: {}", e.getMessage());          // NFR-021
+            throw new ExternalServiceException(HttpStatus.BAD_GATEWAY,
+                    "Photo upload failed because the photo service is not responding. Please try again in a moment.");
         }
     }
 
@@ -94,7 +102,7 @@ public class CloudinaryService {
                     .toBodilessEntity();
         } catch (RestClientException e) {
             log.error("Cloudinary delete failed for {}: {}", publicId, e.getMessage());
-            throw new ResponseStatusException(HttpStatus.BAD_GATEWAY, "Could not delete the photo. Please try again.");
+            throw new ExternalServiceException(HttpStatus.BAD_GATEWAY, "Could not delete the photo. Please try again.");
         }
     }
 

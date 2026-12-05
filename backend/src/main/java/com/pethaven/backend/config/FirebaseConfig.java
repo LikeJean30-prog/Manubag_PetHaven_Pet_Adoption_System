@@ -39,6 +39,8 @@ public class FirebaseConfig {
         try (InputStream in = new FileInputStream(path)) {
             FirebaseOptions options = FirebaseOptions.builder()
                     .setCredentials(GoogleCredentials.fromStream(in))
+                    .setConnectTimeout(5_000)          // hardening: ms
+                    .setReadTimeout(10_000)
                     .build();
             FirebaseApp app = FirebaseApp.getApps().isEmpty()
                     ? FirebaseApp.initializeApp(options)
