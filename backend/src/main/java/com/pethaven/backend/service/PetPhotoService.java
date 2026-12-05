@@ -35,10 +35,17 @@ public class PetPhotoService {
         Pet pet = findOwnPet(userId, petId);
         requireVerified(pet.getShelter());
 
-        List<MultipartFile> chosen = files == null ? List.of()
-                : files.stream().filter(f -> !f.isEmpty()).toList();
+        List<MultipartFile> chosen = files == null ? List.of() : files;
         if (chosen.isEmpty()) {
             throw new BusinessRuleException("files", "Choose at least one photo.");
+        }
+        // ISS-07: say which file is wrong instead of "Choose at least one photo."
+        for (MultipartFile file : chosen) {
+            if (file.isEmpty()) {
+                String name = file.getOriginalFilename() != null ? file.getOriginalFilename() : "photo";
+                throw new BusinessRuleException("files",
+                        "\"" + name + "\" is empty or is not a valid image. Choose a JPEG, PNG or WebP photo.");
+            }
         }
 
         int remaining = MAX_PHOTOS - pet.getPhotos().size();

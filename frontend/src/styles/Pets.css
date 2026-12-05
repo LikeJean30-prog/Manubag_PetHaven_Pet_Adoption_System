@@ -222,3 +222,14 @@
 
 /* FR-057: shelter sees when an administrator suspended a listing */
 .pet-suspended { display: inline-block; margin-left: 6px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 500; line-height: 1.6; background: var(--orange-tint); color: var(--orange-text); }
+/* ISS-06 (NFR-014): action buttons wrap instead of forcing the table to scroll sideways */
+.row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+@media (max-width: 720px) {
+  .row-actions { justify-content: flex-start; }
+  .row-actions .btn { flex: 0 0 auto; }
+}
