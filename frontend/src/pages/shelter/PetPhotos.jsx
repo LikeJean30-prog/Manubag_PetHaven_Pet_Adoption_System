@@ -47,6 +47,12 @@ export default function PetPhotos() {
     const files = Array.from(e.target.files || [])
     e.target.value = ''
 
+    // ISS-07: an empty file (for example a renamed text file) is not a valid image
+    const empty = files.find((f) => f.size === 0)
+    if (empty) {
+      setError(`"${empty.name}" is empty or is not a valid image. Choose a JPEG, PNG or WebP photo.`)
+      return
+    }
     const wrongType = files.find((f) => !ALLOWED_TYPES.includes(f.type))
     if (wrongType) {
       setError(`"${wrongType.name}" is not a JPEG, PNG or WebP image.`)
