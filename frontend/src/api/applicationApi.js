@@ -15,8 +15,11 @@ const res = await client.patch(`/applications/${applicationId}/withdraw`)
 return res.data
 }
 
-export async function getShelterApplications(status) {
-const res = await client.get('/shelter/applications', { params: status ? { status } : {} })
+// Returns one page: { items, page, totalPages, totalItems, pageSize }
+export async function getShelterApplications(status, page = 0, size = 20) {
+const params = { page, size }
+if (status) params.status = status
+const res = await client.get('/shelter/applications', { params })
 return res.data
 }
 
