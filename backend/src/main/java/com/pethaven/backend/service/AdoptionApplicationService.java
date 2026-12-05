@@ -5,6 +5,7 @@ import com.pethaven.backend.dto.ApplicationResponse;
 import com.pethaven.backend.dto.DecisionRequest;
 import com.pethaven.backend.entity.*;
 import com.pethaven.backend.exception.BusinessRuleException;
+import com.pethaven.backend.exception.ConflictException;
 import com.pethaven.backend.repository.AdoptionApplicationRepository;
 import com.pethaven.backend.repository.PetRepository;
 import com.pethaven.backend.repository.ShelterRepository;
@@ -53,7 +54,7 @@ public class AdoptionApplicationService {
 
         applicationRepository.findFirstByAdopter_UserIdAndPet_PetIdAndStatusIn(userId, pet.getPetId(), OPEN)
                 .ifPresent(existing -> {
-                    throw new BusinessRuleException("petId", "You already applied for " + pet.getName()
+                    throw new ConflictException("petId", "You already applied for " + pet.getName()
                             + ". Your application is " + label(existing.getStatus()) + ".");
                 });
 
@@ -112,7 +113,7 @@ public class AdoptionApplicationService {
     public ApplicationResponse decide(Long userId, Long applicationId, DecisionRequest req) {
         AdoptionApplication application = findOwnedByShelter(userId, applicationId);
         if (!OPEN.contains(application.getStatus())) {
-            throw new BusinessRuleException("decision",
+            throw new ConflictException("decision",
                     "This application is already " + label(application.getStatus()) + ".");
         }
 
@@ -123,7 +124,7 @@ public class AdoptionApplicationService {
         switch (req.decision()) {
             case UNDER_REVIEW -> {
                 if (application.getStatus() != ApplicationStatus.SUBMITTED) {
-                    throw new BusinessRuleException("decision", "This application is already under review.");
+                    throw new ConflictException("decision", "This application is already under review.");
                 }
                 application.setStatus(ApplicationStatus.UNDER_REVIEW);
                 if (remarks != null) {
