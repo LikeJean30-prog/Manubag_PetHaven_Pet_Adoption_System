@@ -25,9 +25,10 @@ public class PetCatalogController {
                                     @RequestParam(required = false) PetSize size,
                                     @RequestParam(required = false) String location,
                                     @RequestParam(required = false) String q,
+                                    @RequestParam(required = false) Long shelterId,
                                     @RequestParam(defaultValue = "newest") String sort,
                                     @RequestParam(defaultValue = "0") int page) {
-        return petCatalogService.search(species, breed, minAge, maxAge, size, location, q, sort, page);
+        return petCatalogService.search(species, breed, minAge, maxAge, size, location, q, shelterId, sort, page);
     }
 
     @GetMapping("/{petId}")

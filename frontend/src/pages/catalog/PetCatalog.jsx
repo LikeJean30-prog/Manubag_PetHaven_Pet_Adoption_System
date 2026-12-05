@@ -16,7 +16,7 @@ const AGE_RANGES = [
 { value: 'senior', label: '8+ years', min: 96 },
 ]
 
-const FILTER_KEYS = ['q', 'species', 'breed', 'age', 'size', 'location', 'sort']
+const FILTER_KEYS = ['q', 'species', 'breed', 'age', 'size', 'location', 'shelterId', 'shelterName', 'sort']
 
 function readFilters(params) {
 const filters = {}
@@ -63,6 +63,7 @@ useEffect(() => {
     if (filters.breed) query.breed = filters.breed
     if (filters.size) query.size = filters.size
     if (filters.location) query.location = filters.location
+    if (filters.shelterId) query.shelterId = filters.shelterId
     if (range && range.min !== undefined) query.minAge = range.min
     if (range && range.max !== undefined) query.maxAge = range.max
 
@@ -116,6 +117,19 @@ return (
         <p>Pets from verified shelters and rescuers, ready for a new home.</p>
         </div>
     </div>
+
+    {params.get('shelterId') && (
+        <div className="alert alert-info shelter-filter" role="status">
+        Showing pets from <strong>{params.get('shelterName') || 'one shelter'}</strong>.{' '}
+        <button type="button" className="link-button" onClick={() => {
+            const p = Object.fromEntries(params.entries())
+            delete p.shelterId
+            delete p.shelterName
+            delete p.page
+            setParams(p)
+        }}>Show all shelters</button>
+        </div>
+    )}
 
     <form className="catalog-filters" onSubmit={handleSubmit}>
         <input className="filter-keyword" name="q" value={form.q} onChange={handleChange}

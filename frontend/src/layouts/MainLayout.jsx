@@ -9,6 +9,7 @@ import '../styles/MainLayout.css'
 /* ---- Small outline icons (24x24, stroke uses currentColor) ---- */
 const ICON_PATHS = {
   home: <><path d="M3 10.5 12 3l9 7.5" /><path d="M5 9.5V20h14V9.5" /><path d="M10 20v-6h4v6" /></>,
+  map: <><path d="M9 4 3 6.5v13L9 17l6 2.5 6-2.5v-13L15 6.5 9 4z" /><path d="M9 4v13" /><path d="M15 6.5v13" /></>,
   paw: (
     <>
       <circle cx="6.5" cy="10" r="1.8" />
@@ -46,6 +47,7 @@ const MENU = {
   ADOPTER: [
     { to: '/adopter', label: 'Home', icon: 'home' },
     { to: '/pets', label: 'Find a pet', icon: 'paw', end: false },
+    { to: '/shelters', label: 'Shelter map', icon: 'map' },
     { to: '/adopter/applications', label: 'My applications', icon: 'file', end: false },
     { to: '/adopter/favorites', label: 'Favorites', icon: 'heart', end: false },
     { to: '/account', label: 'Profile', icon: 'user' },
@@ -174,6 +176,7 @@ export default function MainLayout() {
           <Logo to="/" />
           <nav className="nav-links" aria-label="Main">
             <Link to="/pets">Find a pet</Link>
+            <Link to="/shelters">Shelter map</Link>
             <Link to="/login">Log in</Link>
             <Link to="/register" className="btn">Register</Link>
           </nav>
